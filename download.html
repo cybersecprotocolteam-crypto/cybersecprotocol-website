@@ -6,10 +6,13 @@
   <title>Download · Cybersec Protocol</title>
   <meta name="description" content="Download Cybersec Protocol for Android from Google Play, or get the signed APK and check its fingerprint before installing.">
   <meta name="theme-color" content="#070b1a">
+  <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/download.html">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/ui.css">
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/ui.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +30,7 @@
       <a href="/about.html">About</a>
       <a class="btn btn-primary" href="/download.html" aria-current="page">Download</a>
     </div>
+    <button class="theme-btn" type="button" aria-label="Switch to the light theme" title="Switch between dark and light"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button>
   </nav>
 </header>
 
@@ -39,19 +43,19 @@
     </div>
     <div class="dl-grid">
       <article class="card" id="play">
-        <span data-release-status="play" class="status soon">In review, coming soon</span>
+        <span data-release-status="play" class="status soon">Closed test open — join with your Google account</span>
         <h2 style="font-size:26px;margin-top:12px">Google Play</h2>
-        <p class="muted">The easiest way. Google checks the app, installs it in one tap and keeps it updated by itself.</p>
+        <p class="muted">The easiest way. Google checks the app, installs it in one tap and keeps it updated by itself. While the app is in its closed test, this button asks Google to add your Google account to the test first.</p>
         <ul class="ticks"><li>Automatic updates</li><li>Scanned by Google Play Protect</li><li>Redeem codes from the website inside the app</li></ul>
         <a class="btn btn-primary" data-download="play" href="#">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l9.3-9.7zM14.2 13.4l2.7 2.8-11.4 6.5c-.4.2-.8.3-1.1.2zm4.3-4.6 2.8 1.6c.8.5.8 1.8 0 2.3l-2.8 1.6-3-3.1zM4.4 1.1c.3-.1.7 0 1.1.2l11.4 6.5-2.7 2.8z"/></svg>
-          <span class="two"><small>Get it on</small>Google Play</span>
+          <span class="two"><small>Join the closed test on</small>Google Play</span>
         </a>
       </article>
       <article class="card" id="apk">
         <span data-release-status="apk" class="status soon">First release coming soon</span>
         <h2 style="font-size:26px;margin-top:12px">APK (direct download)</h2>
-        <p class="muted">For phones without Google Play, or if you prefer to install it yourself. It is the same app, signed with the same key, and it can update itself safely.</p>
+        <p class="muted">For phones without Google Play, or if you prefer to install it yourself. It has the same lessons and labs, but it is a separate install: the Google Play version and the APK are signed with different keys, so they cannot update each other. Choose one. The APK can update itself safely.</p>
         <dl class="meta">
           <dt>Version</dt><dd data-release="version">1.0.0</dd>
           <dt>Size</dt><dd data-release="size">Published with the first release</dd>
@@ -85,8 +89,42 @@
         <code class="hash" data-release="sha256">Published with the first release</code>
         <p class="muted" style="margin:14px 0 10px">SHA-256 of the signing certificate:</p>
         <code class="hash" data-release="cert">Published with the first release</code>
-        <p class="note" style="margin-top:14px">Check on Windows: <code>certutil -hashfile cybersec-protocol.apk SHA256</code><br>On macOS or Linux: <code>shasum -a 256 cybersec-protocol.apk</code></p>
+        <p class="note" style="margin-top:14px">Not sure how? Pick your system below: the steps are short.</p>
       </div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:26px">
+    <div class="card os-tabs" id="check">
+      <h3 style="margin-top:0">Check the file on your system</h3>
+      <p class="muted">Two minutes. If the code you get is the same as the one above (capitals or small letters do not matter), the file is exactly the one we published.</p>
+      <div class="tabs" role="tablist" aria-label="Your system">
+        <button class="tab" role="tab" type="button">Windows</button><button class="tab" role="tab" type="button">macOS</button><button class="tab" role="tab" type="button">Linux</button><button class="tab" role="tab" type="button">Android</button>
+      </div>
+      <div class="panel" role="tabpanel">
+        <ol><li>Open the folder with the downloaded file. Hold <b>Shift</b>, right-click an empty space, and choose <b>Open PowerShell window here</b> (or <b>Open in Terminal</b>).</li><li>Run this, with the real file name:</li></ol>
+        <pre>Get-FileHash .\cybersec-protocol.apk -Algorithm SHA256</pre>
+        <ol start="3"><li>Compare the long code after <b>Hash</b> with the one above.</li></ol>
+      </div>
+      <div class="panel" role="tabpanel">
+        <ol><li>Open <b>Terminal</b> (Spotlight, then type Terminal) and go to the folder: <code>cd ~/Downloads</code></li><li>Run:</li></ol>
+        <pre>shasum -a 256 cybersec-protocol.apk</pre>
+        <ol start="3"><li>Compare the code it prints with the one above.</li></ol>
+      </div>
+      <div class="panel" role="tabpanel">
+        <ol><li>Open a terminal in the folder with the file.</li><li>Run:</li></ol>
+        <pre>sha256sum cybersec-protocol.apk</pre>
+        <ol start="3"><li>Compare the code it prints with the one above.</li></ol>
+      </div>
+      <div class="panel" role="tabpanel">
+        <p>The easiest way is to check the file on a computer before you copy it to the phone (use the other tabs). On the phone itself you need a terminal app:</p>
+        <ol><li>Install a terminal app you trust, for example Termux, from its official page.</li><li>Allow it to read your files, then run (change the path if the file is elsewhere):</li></ol>
+        <pre>sha256sum ~/storage/downloads/cybersec-protocol.apk</pre>
+        <ol start="3"><li>Compare the code with the one above. If it is different, delete the file.</li></ol>
+      </div>
+      <h4 style="margin:22px 0 6px">Who signed it? (optional, a little more technical)</h4>
+      <p class="muted" style="margin:0 0 8px">With the Android SDK build-tools installed, this prints the signing certificate. Its SHA-256 must match the second code above:</p>
+      <pre>apksigner verify --print-certs cybersec-protocol.apk</pre>
+      <p class="note" style="margin-top:12px">If a code does not match: do not install, delete the file, and tell us on <a href="/security.html">the security page</a>. For one more check, compare the code with the one pinned in our Discord community.</p>
     </div>
   </div>
 </section>
@@ -97,11 +135,11 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="/"><span>Cybersec<b>Protocol</b></span></a>
-        <p class="muted" style="font-size:14px;max-width:340px">An independent learning app about cybersecurity and code, made in Algeria for learners everywhere.</p>
+        <p class="muted" style="font-size:14px;max-width:340px">An independent learning app about cybersecurity and code, made by a small team.</p>
       </div>
-      <div><h4>App</h4><ul><li><a href="/download.html">Download</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="https://discord.gg/BJmNWwPAj" rel="noopener">Discord</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/security.html">Report a vulnerability</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refunds</a></li><li><a href="/delete-account.html">Delete your account</a></li></ul></div>
+      <div><p class="foot-h">App</p><ul><li><a href="/download.html">Download</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="https://discord.gg/BJmNWwPAj" rel="noopener">Discord</a></li></ul></div>
+      <div><p class="foot-h">Company</p><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/security.html">Report a vulnerability</a></li></ul></div>
+      <div><p class="foot-h">Legal</p><ul><li><a href="/privacy.html">Privacy policy</a></li><li><a href="/internet.html">Internet use</a></li><li><a href="/terms.html">Terms of use</a></li><li><a href="/refunds.html">Refunds</a></li><li><a href="/delete-account.html">Delete your account</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span data-year>2026</span> Cybersec Protocol</span><span>No cookies. No trackers. Just a website.</span></div>
   </div>

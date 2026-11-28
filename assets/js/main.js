@@ -7,19 +7,24 @@ const RELEASE = {
   // Published APK (same site). Leave as is, or point to a GitHub Release asset.
   apk: "/download/cybersec-protocol.apk",
   // Fill these in when the signed APK is published (see the website README).
-  sizeMb: "",
-  sha256: "",
-  certSha256: "",
+  sizeMb: "9.5",
+  sha256: "96dddb3e93e54f195c473c5aec99c261128caf53299c023135909c0617bc1919",
+  certSha256: "adcef5eb79e6016ecd49b3510d6d3abbe40556338ef6b6899a9ba79bd8e0370e",
   minAndroid: "Android 8.0 or newer",
-  apkReady: false,
+  apkReady: true,
+  // The closed test's opt-in link works while the app is in closed testing;
+  // the public store link takes over once the app is fully live.
   play: "https://play.google.com/store/apps/details?id=com.cybersec.protocol",
+  playTesting: "https://play.google.com/apps/testing/com.cybersec.protocol",
   playLive: false,
 };
 
-// Checkout links, filled in once the Lemon Squeezy products exist. Empty = "soon".
+// Checkout links, filled in once the Creem products exist. Empty = "soon".
 const CHECKOUT = {
   elite_month: "", elite_year: "",
-  noads: "", vault_small: "", vault_big: "", vault_mega: "",
+  vault_small: "", vault_big: "", vault_mega: "",
+  // Support the project (a small thank-you with the Supporter badge): the first thing to open.
+  tip_1: "", tip_2: "", tip_3: "",
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -33,6 +38,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Light or dark: the early script in each page's head already set it; this is the button. The choice stays in this
+  // browser only (local storage), never sent anywhere.
+  const themeBtn = document.querySelector(".theme-btn");
+  if (themeBtn) {
+    const apply = (t, save) => {
+      document.documentElement.setAttribute("data-theme", t);
+      const meta = document.querySelector("meta[name=theme-color]");
+      if (meta) meta.content = t === "light" ? "#f4f7fd" : "#070b1a";
+      themeBtn.setAttribute("aria-label", t === "light" ? "Switch to the dark theme" : "Switch to the light theme");
+      if (save) { try { localStorage.setItem("cp-theme", t); } catch (e) { /* private mode: it just will not be remembered */ } }
+    };
+    apply(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark", false);
+    themeBtn.addEventListener("click", () => apply(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light", true));
+  }
+
   // The year in the footer.
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
@@ -41,6 +61,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (RELEASE.playLive) {
       a.href = RELEASE.play;
       a.rel = "noopener";
+    } else if (RELEASE.playTesting) {
+      a.href = RELEASE.playTesting;
+      a.rel = "noopener";
+      const s = a.querySelector("small");
+      if (s) s.textContent = "Join the closed test on";
     } else {
       a.removeAttribute("href");
       a.setAttribute("aria-disabled", "true");
@@ -67,8 +92,8 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = RELEASE.apkReady ? "Available" : "First release coming soon";
   });
   document.querySelectorAll("[data-release-status='play']").forEach((el) => {
-    el.className = "status " + (RELEASE.playLive ? "live" : "soon");
-    el.textContent = RELEASE.playLive ? "Available" : "In review, coming soon";
+    el.className = "status " + (RELEASE.playLive || RELEASE.playTesting ? "live" : "soon");
+    el.textContent = RELEASE.playLive ? "Available" : RELEASE.playTesting ? "Closed test open — join with your Google account" : "In review, coming soon";
   });
 
   // Pricing: monthly or yearly.
@@ -84,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const key = a.dataset.plan + "_" + period;
         const url = CHECKOUT[key];
         if (url) { a.href = url; a.removeAttribute("aria-disabled"); a.textContent = "Get " + a.dataset.label; }
-        else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Checkout opens soon"; }
+        else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Coming soon"; }
       });
     };
     toggle.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => set(b.dataset.period)));
@@ -93,15 +118,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-offer]").forEach((a) => {
     const url = CHECKOUT[a.dataset.offer];
     if (url) a.href = url;
-    else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Checkout opens soon"; }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = a.dataset.offer.indexOf("tip_") === 0 ? "Opens soon" : "Coming soon"; }
   });
-
-  // The app tour: a caption that follows the screen on show.
-  const caption = document.querySelector("[data-tour-caption]");
-  if (caption && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const texts = JSON.parse(caption.dataset.tourCaption);
-    let i = 0;
-    caption.textContent = texts[0];
-    setInterval(() => { i = (i + 1) % texts.length; caption.textContent = texts[i]; }, 5000);
-  }
 });
