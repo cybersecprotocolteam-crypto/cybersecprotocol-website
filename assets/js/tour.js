@@ -1,4 +1,4 @@
-// The app tour on the home page: nine scenes in a phone. Plain JavaScript, no library, no network.
+// The app tour on the home page: eight scenes in a phone. Plain JavaScript, no library, no network.
 //
 // - It plays by itself, one scene every few seconds, and pauses while the phone is hovered or has the
 //   keyboard focus, when the tab is hidden, and when the phone is off the screen.
