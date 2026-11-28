@@ -12,10 +12,7 @@ const RELEASE = {
   certSha256: "adcef5eb79e6016ecd49b3510d6d3abbe40556338ef6b6899a9ba79bd8e0370e",
   minAndroid: "Android 8.0 or newer",
   apkReady: true,
-  // The closed test's opt-in link works while the app is in closed testing;
-  // the public store link takes over once the app is fully live.
   play: "https://play.google.com/store/apps/details?id=com.cybersec.protocol",
-  playTesting: "https://play.google.com/apps/testing/com.cybersec.protocol",
   playLive: false,
 };
 
@@ -61,11 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (RELEASE.playLive) {
       a.href = RELEASE.play;
       a.rel = "noopener";
-    } else if (RELEASE.playTesting) {
-      a.href = RELEASE.playTesting;
-      a.rel = "noopener";
-      const s = a.querySelector("small");
-      if (s) s.textContent = "Join the closed test on";
     } else {
       a.removeAttribute("href");
       a.setAttribute("aria-disabled", "true");
@@ -92,8 +84,8 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = RELEASE.apkReady ? "Available" : "First release coming soon";
   });
   document.querySelectorAll("[data-release-status='play']").forEach((el) => {
-    el.className = "status " + (RELEASE.playLive || RELEASE.playTesting ? "live" : "soon");
-    el.textContent = RELEASE.playLive ? "Available" : RELEASE.playTesting ? "Closed test open — join with your Google account" : "In review, coming soon";
+    el.className = "status " + (RELEASE.playLive ? "live" : "soon");
+    el.textContent = RELEASE.playLive ? "Available" : "In review, coming soon";
   });
 
   // Pricing: monthly or yearly.
