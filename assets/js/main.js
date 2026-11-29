@@ -7,8 +7,8 @@ const RELEASE = {
   // Published APK (same site). Leave as is, or point to a GitHub Release asset.
   apk: "/download/cybersec-protocol.apk",
   // Fill these in when the signed APK is published (see the website README).
-  sizeMb: "9.5",
-  sha256: "96dddb3e93e54f195c473c5aec99c261128caf53299c023135909c0617bc1919",
+  sizeMb: "16.5",
+  sha256: "e9c1b7a35cefc157e246c97dce8484673030686d054765b765cd20e9a009ef21",
   certSha256: "adcef5eb79e6016ecd49b3510d6d3abbe40556338ef6b6899a9ba79bd8e0370e",
   minAndroid: "Android 8.0 or newer",
   apkReady: true,
@@ -25,6 +25,8 @@ const CHECKOUT = {
   vault_small: "", vault_big: "", vault_mega: "",
   // Support the project (a small thank-you with the Supporter badge): the first thing to open.
   tip_1: "", tip_2: "", tip_3: "",
+  // Pay-what-you-want: the Creem product's minimum must also be 0.99 (the website checks it first).
+  tip_custom: "",
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -120,4 +122,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (url) a.href = url;
     else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = a.dataset.offer.indexOf("tip_") === 0 ? "Opens soon" : "Coming soon"; }
   });
+
+  // The "your own amount" tip: the amount is entered again on Creem's page; this input checks it first.
+  const tipInput = document.getElementById("tip-amount");
+  const tipError = document.getElementById("tip-amount-error");
+  const tipButton = document.querySelector("[data-offer='tip_custom']");
+  if (tipInput && tipError && tipButton) {
+    const MIN = 0.99, MAX = 500;
+    const fail = (msg) => { tipError.textContent = msg; tipError.hidden = false; tipInput.setAttribute("aria-invalid", "true"); return false; };
+    const pass = () => { tipError.hidden = true; tipInput.removeAttribute("aria-invalid"); return true; };
+    const check = () => {
+      const raw = tipInput.value.trim().replace(",", ".").replace(/^\$/, "");
+      if (raw === "") return fail("Enter an amount first (minimum $0.99).");
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return fail("Enter a number, like 3 or 4.50.");
+      if (n < MIN) return fail("$0.99 is the minimum a card payment allows.");
+      if (n > MAX) return fail("That looks too large. For anything above $500, please write to support@cybersecprotocol.app.");
+      return pass();
+    };
+    tipInput.addEventListener("input", () => { if (!tipError.hidden || tipInput.getAttribute("aria-invalid") === "true") check(); });
+    tipButton.addEventListener("click", (e) => {
+      if (!CHECKOUT.tip_custom) { e.preventDefault(); return; }   // no product yet: the disabled state stands
+      if (!check()) e.preventDefault();
+    });
+  }
 });

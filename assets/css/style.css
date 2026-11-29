@@ -277,3 +277,11 @@ code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, mono
 .video-card video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 560px; border-radius: 14px; background: #000; object-fit: contain; }
 .video-card h2 { font-size: 18px; margin: 14px 4px 6px; }
 .video-card p { margin: 0 4px 6px; font-size: 14px; }
+
+/* The "your own amount" tip on the pricing page. */
+.tip-field { display: flex; align-items: center; gap: 8px; }
+.tip-cur { color: var(--muted); font-weight: 700; }
+.tip-field input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; }
+.tip-field input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.tip-field input[aria-invalid="true"] { border-color: var(--pink); }
+.tip-error { color: var(--pink); font-size: 14px; margin: 0; }
