@@ -285,3 +285,77 @@ code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, mono
 .tip-field input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
 .tip-field input[aria-invalid="true"] { border-color: var(--pink); }
 .tip-error { color: var(--pink); font-size: 14px; margin: 0; }
+
+/* ── The support window: the app's Donate screen as a special window on the site.
+   Its own purple world on purpose — like the app, it looks different from every
+   other page. Opened from [data-support] (built by main.js). ── */
+.donate-win { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; }
+.donate-win[hidden] { display: none; }
+.donate-mask { position: absolute; inset: 0; background: rgba(3, 5, 14, .78); backdrop-filter: blur(4px); animation: don-fade .25s ease both; }
+.donate-panel {
+  position: relative; width: min(460px, 100%); max-height: min(92vh, 760px); overflow: auto;
+  border-radius: 26px; padding: 20px 20px 26px; color: #fff; text-align: center;
+  background: linear-gradient(180deg, #2A0F3D, #120B3D 55%, #0B0F24);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .08);
+  animation: don-in .35s cubic-bezier(.2, .9, .3, 1.1) both;
+}
+.donate-top, .donate-in { position: relative; z-index: 1; }
+.donate-top { display: flex; justify-content: flex-start; }
+.donate-x {
+  width: 40px; height: 40px; border-radius: 12px; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .10); color: #fff; font-size: 17px; font-weight: 800;
+  display: grid; place-items: center; transition: background .2s ease;
+}
+.donate-x:hover { background: rgba(255, 255, 255, .2); }
+.donate-x:focus-visible { outline: 2px solid #22e3ff; outline-offset: 2px; }
+.donate-heart { font-size: 58px; line-height: 1; margin: 6px 0 10px; animation: don-beat 2.4s ease-in-out infinite; }
+.donate-in h2 { font-size: clamp(24px, 5vw, 30px); margin: 0 0 8px; color: #fff; }
+.donate-blurb { color: rgba(255, 255, 255, .78); font-size: 15px; line-height: 1.5; margin: 0 auto; max-width: 360px; }
+.donate-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 16px; transition: opacity .2s ease; }
+.donate-tips.is-custom { opacity: .5; }
+.d-tip {
+  border-radius: 18px; padding: 14px 6px 12px; cursor: pointer; color: #fff;
+  background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.d-tip:hover { border-color: var(--c); transform: translateY(-3px); }
+.d-tip.picked { border-color: var(--c); background: rgba(255, 255, 255, .12); box-shadow: 0 0 0 1px var(--c); }
+@supports (box-shadow: 0 0 0 1px color-mix(in srgb, red 50%, blue)) {
+  .d-tip.picked { box-shadow: 0 0 0 1px var(--c), 0 10px 26px color-mix(in srgb, var(--c) 40%, transparent); }
+}
+.d-tip .d-em { display: block; font-size: 34px; line-height: 1.1; transition: font-size .2s ease; }
+.d-tip.picked .d-em { font-size: 42px; animation: don-bounce .55s cubic-bezier(.2, .9, .3, 1.4); }
+.d-tip .d-nm { display: block; font-weight: 800; font-size: 13px; margin-top: 7px; }
+.d-tip .d-pr { display: block; font-weight: 900; font-size: 15px; color: var(--c); margin-top: 4px; }
+.donate-custom { text-align: left; }
+.d-lab { display: block; font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, .75); margin: 0 0 8px; }
+.donate-custom .tip-field input { background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .22); color: #fff; }
+.donate-custom .tip-field input::placeholder { color: rgba(255, 255, 255, .45); }
+.donate-custom .tip-cur { color: rgba(255, 255, 255, .7); }
+.donate-custom .tip-error { color: #ff9dbd; margin-top: 8px; }
+.donate-cta {
+  width: 100%; height: 54px; margin-top: 18px; border: 0; border-radius: 16px;
+  font-size: 17px; font-weight: 900; color: #fff;
+  background: linear-gradient(90deg, var(--dc, #FF7AC6), #8B5CF6);
+  box-shadow: 0 14px 34px rgba(139, 92, 246, .35);
+}
+.donate-cta:hover { transform: translateY(-2px); }
+.donate-cta[aria-disabled="true"] { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+.donate-note { font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, .55); margin: 12px auto 0; max-width: 360px; }
+/* Hearts rising slowly, like the app's HeartRain. */
+.donate-hearts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: 26px; }
+.donate-hearts span { position: absolute; bottom: -26px; color: #FF7AC6; line-height: 1; animation: don-rise linear infinite; will-change: transform, opacity; }
+@keyframes don-fade { from { opacity: 0; } }
+@keyframes don-in { from { opacity: 0; transform: translateY(26px) scale(.96); } }
+@keyframes don-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.12); } 24% { transform: scale(1); } 36% { transform: scale(1.08); } 48% { transform: scale(1); } }
+@keyframes don-bounce { 0% { transform: scale(1); } 30% { transform: scale(.84); } 62% { transform: scale(1.14); } 100% { transform: scale(1); } }
+@keyframes don-rise {
+  0% { transform: translateY(0) translateX(0) rotate(0); opacity: 0; }
+  8% { opacity: .5; }
+  50% { transform: translateY(-460px) translateX(16px) rotate(12deg); opacity: .45; }
+  100% { transform: translateY(-960px) translateX(-12px) rotate(-8deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .donate-mask, .donate-panel, .donate-heart, .d-tip.picked .d-em, .donate-hearts span { animation: none !important; }
+}

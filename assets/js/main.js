@@ -146,4 +146,172 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!check()) e.preventDefault();
     });
   }
+
+  // ── The support window: the app's Donate screen, as a special window on the site.
+  //    Opened by anything with [data-support] (the pricing page's button and every
+  //    footer's link). It carries the app's three tips and the custom amount, and
+  //    opens Creem's checkout when the link exists — "Opens soon" until it does.
+  const TIPS = [
+    { key: "tip_1", emoji: "☕", name: "Thanks", price: "$0.99", color: "#FFB86B" },
+    { key: "tip_2", emoji: "🍕", name: "Big thanks", price: "$2.99", color: "#FF7AC6" },
+    { key: "tip_3", emoji: "🦸", name: "Hero", price: "$4.99", color: "#8B5CF6" },
+  ];
+  const dAmountError = (raw) => {
+    const v = String(raw == null ? "" : raw).trim().replace(",", ".").replace(/^\$/, "");
+    if (v === "") return "Enter an amount first (minimum $0.99).";
+    const n = Number(v);
+    if (!Number.isFinite(n)) return "Enter a number, like 3 or 4.50.";
+    if (n < 0.99) return "$0.99 is the minimum a card payment allows.";
+    if (n > 500) return "That looks too large. For anything above $500, please write to support@cybersecprotocol.app.";
+    return "";
+  };
+  let dWin = null, dLast = null, dPicked = 1; // the app opens on the middle tip too
+  const dInput = () => document.getElementById("donate-amount");
+  const dCustom = () => { const i = dInput(); return !!i && i.value.trim() !== ""; };
+
+  function dRefresh() {
+    if (!dWin) return;
+    const cta = dWin.querySelector(".donate-cta");
+    const input = dInput();
+    const err = document.getElementById("donate-amount-error");
+    const tips = dWin.querySelector(".donate-tips");
+    if (tips) tips.classList.toggle("is-custom", dCustom());
+    if (dCustom()) {
+      const msg = dAmountError(input.value);
+      if (err) { err.textContent = msg; err.hidden = !msg; }
+      if (msg) {
+        input.setAttribute("aria-invalid", "true");
+        cta.setAttribute("aria-disabled", "true");
+        cta.textContent = "Check the amount";
+        return;
+      }
+      input.removeAttribute("aria-invalid");
+      const n = Number(input.value.trim().replace(",", ".").replace(/^\$/, ""));
+      if (!CHECKOUT.tip_custom) { cta.setAttribute("aria-disabled", "true"); cta.textContent = "Opens soon"; }
+      else { cta.removeAttribute("aria-disabled"); cta.textContent = "Send: $" + n.toFixed(2); }
+      return;
+    }
+    if (err) err.hidden = true;
+    if (input) input.removeAttribute("aria-invalid");
+    const t = TIPS[dPicked];
+    cta.style.setProperty("--dc", t.color);
+    if (!CHECKOUT[t.key]) { cta.setAttribute("aria-disabled", "true"); cta.textContent = "Opens soon"; }
+    else { cta.removeAttribute("aria-disabled"); cta.textContent = "Send: " + t.name; }
+  }
+
+  function dBuild() {
+    const hearts = Array.from({ length: 14 }, (_, i) => {
+      const left = (i * 7.3) % 94;
+      const dur = 11 + (i % 4) * 2;
+      const delay = (i * 1.1) % 14;
+      const size = 10 + (i % 4) * 4;
+      return '<span style="left:' + left.toFixed(1) + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:-' + delay + 's"></span>';
+    }).join("");
+    const tipBtns = TIPS.map((t, i) =>
+      '<button type="button" class="d-tip' + (i === dPicked ? " picked" : "") + '" role="radio" aria-checked="' + (i === dPicked) + '" style="--c:' + t.color + '">' +
+      '<span class="d-em" aria-hidden="true">' + t.emoji + '</span><span class="d-nm">' + t.name + '</span><span class="d-pr">' + t.price + "</span></button>"
+    ).join("");
+    const wrap = document.createElement("div");
+    wrap.className = "donate-win";
+    wrap.hidden = true;
+    wrap.innerHTML =
+      '<div class="donate-mask" data-close></div>' +
+      '<div class="donate-panel" role="dialog" aria-modal="true" aria-labelledby="donate-title">' +
+      '<div class="donate-hearts" aria-hidden="true">' + hearts + "</div>" +
+      '<div class="donate-top"><button type="button" class="donate-x" aria-label="Close the support window">✕</button></div>' +
+      '<div class="donate-in">' +
+      '<div class="donate-heart" aria-hidden="true">💜</div>' +
+      '<h2 id="donate-title">Support the project</h2>' +
+      '<p class="donate-blurb">A small team makes CYBERSEC:PROTOCOL. A tip helps it grow, and you get a Supporter badge on your profile.</p>' +
+      '<div class="donate-tips" role="radiogroup" aria-label="Choose a tip">' + tipBtns + "</div>" +
+      '<div class="donate-custom"><label class="d-lab" for="donate-amount">Or your own amount</label>' +
+      '<div class="tip-field"><span class="tip-cur" aria-hidden="true">$</span>' +
+      '<input id="donate-amount" type="number" inputmode="decimal" min="0.99" max="500" step="0.01" placeholder="2.50" aria-describedby="donate-amount-error"></div>' +
+      '<p id="donate-amount-error" class="tip-error" role="alert" hidden></p></div>' +
+      '<button type="button" class="btn donate-cta">Opens soon</button>' +
+      '<p class="donate-note">Paid securely on Creem. A tip gives the Supporter badge and nothing else — nobody has to tip to learn.</p>' +
+      "</div></div>";
+    document.body.appendChild(wrap);
+    dWin = wrap;
+
+    wrap.querySelector(".donate-mask").addEventListener("click", dClose);
+    wrap.querySelector(".donate-x").addEventListener("click", dClose);
+    wrap.querySelectorAll(".d-tip").forEach((b) => {
+      b.addEventListener("click", () => {
+        dPicked = Array.prototype.indexOf.call(wrap.querySelectorAll(".d-tip"), b);
+        wrap.querySelectorAll(".d-tip").forEach((x, j) => {
+          x.classList.toggle("picked", j === dPicked);
+          x.setAttribute("aria-checked", String(j === dPicked));
+        });
+        const input = dInput();
+        if (input) input.value = ""; // a character replaces a typed amount
+        const em = b.querySelector(".d-em");
+        if (em) { em.style.animation = "none"; void em.offsetWidth; em.style.animation = ""; } // bounce again
+        dRefresh();
+      });
+    });
+    const input = dInput();
+    if (input) input.addEventListener("input", dRefresh);
+    wrap.querySelector(".donate-cta").addEventListener("click", () => {
+      const cta = wrap.querySelector(".donate-cta");
+      if (cta.getAttribute("aria-disabled") === "true") {
+        if (window.cpToast) window.cpToast(dCustom() ? dAmountError(dInput().value) || "The Creem checkout opens soon" : "The Creem checkout opens soon");
+        return;
+      }
+      const url = dCustom() ? CHECKOUT.tip_custom : CHECKOUT[TIPS[dPicked].key];
+      if (url) location.href = url;
+    });
+  }
+
+  function dOpen() {
+    if (!dWin) dBuild();
+    dLast = document.activeElement;
+    dWin.hidden = false;
+    document.body.style.overflow = "hidden";
+    const x = dWin.querySelector(".donate-x");
+    if (x) x.focus();
+    dRefresh();
+  }
+  function dClose() {
+    if (!dWin || dWin.hidden) return;
+    dWin.hidden = true;
+    document.body.style.overflow = "";
+    if (dLast && dLast.focus) dLast.focus();
+    dLast = null;
+  }
+  document.querySelectorAll("[data-support]").forEach((el) => {
+    el.addEventListener("click", (e) => { e.preventDefault(); dOpen(); });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!dWin || dWin.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); dClose(); return; }
+    if (e.key !== "Tab") return;
+    const f = Array.prototype.slice.call(dWin.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])'))
+      .filter((n) => n.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!dWin.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  });
+
+  // ── The coin vaults: a tap makes one hop, wiggle and spin its dial (like the app). ──
+  document.querySelectorAll(".vault-art").forEach((art) => {
+    let t = 0;
+    art.addEventListener("click", () => {
+      const box = art.closest(".vault-box");
+      if (!box) return;
+      box.classList.remove("tapped");
+      void box.offsetWidth; // restart the animation
+      box.classList.add("tapped");
+      const outer = art.querySelector(".v-dial-o");
+      if (outer) {
+        const deg = (Number(outer.dataset.deg) || 0) + 180;
+        outer.dataset.deg = String(deg);
+        outer.style.transform = "rotate(" + deg + "deg)";
+      }
+      clearTimeout(t);
+      t = setTimeout(() => box.classList.remove("tapped"), 750);
+    });
+  });
 });
