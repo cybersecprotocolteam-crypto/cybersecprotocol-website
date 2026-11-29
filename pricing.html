@@ -133,8 +133,8 @@
     }
     .vault-flag.popular { background: rgba(61,220,151,.16); color: var(--mint); border: 1px solid rgba(61,220,151,.45); }
     .vault-flag.best { background: rgba(255,176,32,.16); color: var(--amber); border: 1px solid rgba(255,176,32,.5); }
-    .vault-art { position: relative; width: min(172px, 72%); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    .vault-svg { display: block; width: 100%; height: auto; }
+    .vault-art { position: relative; width: min(172px, 72%); -webkit-tap-highlight-color: transparent; }
+    .vault-svg { display: block; width: 100%; height: auto; pointer-events: none; }
     .v-dial, .v-dial-o { transform-box: fill-box; transform-origin: 50% 50%; }
     .v-dial { animation: v-creep 24s linear infinite; }          /* the dial tries a lock, a notch at a time */
     .v-dial-o { transition: transform .55s cubic-bezier(.2,.8,.3,1); }  /* a tap adds half a turn, on top */
