@@ -14,7 +14,99 @@
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/ui.js" defer></script>
   <style>
-    /* ── Coin vault boxes: the app's Store tiles, drawn again in SVG.
+    /* ── Enhanced pricing page styles ── */
+    
+    /* Elite card enhancement */
+    .price-card.featured {
+      position: relative;
+      background: linear-gradient(135deg, rgba(139, 124, 246, 0.08) 0%, rgba(34, 227, 255, 0.08) 100%);
+      border: 2px solid;
+      border-image: linear-gradient(135deg, #8b7cf6, #22e3ff) 1;
+      border-radius: 20px;
+      transform: scale(1.05);
+      box-shadow: 0 20px 60px rgba(139, 124, 246, 0.25);
+    }
+    
+    .price-card.featured .badge {
+      background: linear-gradient(135deg, #8b7cf6, #22e3ff);
+      color: white;
+      font-weight: 800;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(139, 124, 246, 0.4);
+    }
+    
+    .price-card.featured h3 {
+      font-size: 32px;
+      background: linear-gradient(135deg, #8b7cf6, #22e3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .price-card.featured .price {
+      color: var(--text);
+      font-size: 48px;
+    }
+    
+    /* Remove card borders for cleaner look */
+    .card {
+      border: 1px solid var(--line);
+    }
+    
+    .price-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .price-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .price-card.featured:hover {
+      transform: scale(1.07) translateY(-5px);
+      box-shadow: 0 25px 70px rgba(139, 124, 246, 0.35);
+    }
+    
+    /* Better button styles */
+    .btn-primary {
+      background: linear-gradient(135deg, #8b7cf6, #22e3ff);
+      border: none;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(139, 124, 246, 0.4);
+    }
+    
+    /* Section spacing improvements */
+    section.band {
+      padding: 60px 0;
+    }
+    
+    .section-head {
+      margin-bottom: 48px;
+    }
+    
+    .section-head h2 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    
+    /* Vault improvements */
+    .vault-row {
+      margin-top: 36px;
+    }
+    
+    /* ── Coin vault boxes ── */
        Page-local on purpose. ui.js adds .spot to every .card and .reveal to
        .reveal-me; these boxes use their own classes so nothing can collide
        (the lesson of success.html's stray step box). ── */
@@ -105,8 +197,8 @@
 <section>
   <div class="wrap">
     <div class="section-head center">
-      <h1 style="font-size:clamp(32px,4.5vw,48px)">Simple, fair pricing</h1>
-      <p class="lead" style="margin:0 auto">Start free. Upgrade when you want every house and more AI help. Prices in US dollars; local taxes are added at checkout where the law requires.</p>
+      <h1 style="font-size:clamp(36px,5vw,56px);font-weight:900">Simple, fair pricing</h1>
+      <p class="lead" style="margin:0 auto;font-size:18px">Start free. Upgrade when you want every house and more AI help.</p>
     </div>
     <div class="center"><div class="toggle" role="group" aria-label="Billing period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Yearly · 4 months free</button></div></div>
     <div class="grid grid-2">
@@ -125,27 +217,31 @@
         <a class="btn btn-ghost" href="/download.html">Download free</a>
       </article>
       <article class="card price-card featured">
-        <span class="badge">Coming soon · one plan, everything</span>
+        <span class="badge">🌟 Most Popular</span>
         <h3>Elite</h3>
         <div class="price" data-month="$5.00" data-year-price="$40.00">$5.00 <small>/ month</small></div>
         <p class="note" data-per-month hidden>That is $3.33 a month: four months free.</p>
         <ul class="ticks">
           <li>Everything in Free</li>
-          <li>All 16 houses, their exams and the AI exam (the first task of every Elite house is free for everyone)</li>
-          <li>60 cloud AI answers a day</li>
+          <li>All 16 houses, their exams and the AI exam</li>
+          <li>60 cloud AI answers a day (vs 10 for free)</li>
           <li>100 coins every month</li>
           <li>The Supporter badge on your profile</li>
+          <li>Priority support</li>
         </ul>
-        <a class="btn btn-primary" data-plan="elite" data-label="Elite" href="#">Coming soon</a>
+        <a class="btn btn-primary" data-plan="elite" data-label="Elite" href="#" style="font-size:18px;padding:16px 40px">Get Elite</a>
       </article>
     </div>
-    <p class="note center" style="margin-top:18px">Plans renew automatically until you cancel. Cancel any time from the link in your receipt email; you keep access until the end of the period you paid for.</p>
+    <p class="note center" style="margin-top:24px;font-size:14px;opacity:0.7">Plans renew automatically until you cancel. Cancel any time from your receipt email.</p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <div class="section-head center"><h2>Coin Vaults <span class="muted" style="font-size:.6em">(coming soon)</span></h2><p class="muted">Unlock lessons and features. Fixed contents, always shown before you pay. No random rewards for money.</p></div>
+    <div class="section-head center">
+      <h2>Coin Vaults</h2>
+      <p class="muted">Unlock lessons and features. No random rewards, just what you see.</p>
+    </div>
     <div class="vault-row">
       <article class="vault-box reveal-me" data-look="steel">
         <div class="vault-art" aria-hidden="true">
