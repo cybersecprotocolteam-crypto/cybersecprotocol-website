@@ -45,6 +45,40 @@
     .ok-sec .muted { max-width: 640px; margin: 0 auto 26px; }
     .ok-card-extra { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--muted); }
     .ok-card-extra b { color: var(--text); }
+
+    /* The three steps: a gradient number welded onto each card's corner.
+       The shared .step class is deliberately NOT used here: ui.js adds .spot
+       to every .card, and .spot::before collides with .step::before (it erased
+       the numbers and left a stray 44px box). These rules are page-local. */
+    .ok-steps { gap: 26px; margin-top: 32px; }
+    .ok-steps .ok-step {
+      position: relative; overflow: visible; padding-top: 30px;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .ok-steps .ok-step:hover { transform: translateY(-4px); border-color: rgba(34, 227, 255, 0.45); box-shadow: 0 16px 40px rgba(34, 227, 255, 0.12); }
+    /* A gradient strip across the top of the card, like a signal light. */
+    .ok-steps .ok-step::after {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: linear-gradient(90deg, var(--teal), var(--mint));
+    }
+    /* The big number: gradient circle, page-coloured ring so it looks welded
+       over the card edge, cyan glow, and a pop-in (staggered per card). */
+    .ok-steps .ok-step > .ok-num {
+      position: absolute; top: -24px; left: 22px; z-index: 2;
+      width: 50px; height: 50px; border-radius: 50%;
+      display: grid; place-items: center;
+      font: 900 23px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--on-accent);
+      background: linear-gradient(135deg, var(--teal), var(--mint));
+      border: 3px solid var(--bg);
+      box-shadow: 0 10px 28px rgba(34, 227, 255, 0.4), 0 0 0 1px rgba(34, 227, 255, 0.35);
+      animation: ok-pop .55s cubic-bezier(.2, .9, .3, 1.45) both;
+    }
+    .ok-steps .ok-step:nth-child(2) > .ok-num { animation-delay: .12s; }
+    .ok-steps .ok-step:nth-child(3) > .ok-num { animation-delay: .24s; }
+    .ok-steps .ok-step h3 { font-size: 20px; margin: 6px 0 10px; }
+    @keyframes ok-pop { from { transform: scale(.3) rotate(-12deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
     .ok-keys { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
     .ok-keys .btn { min-width: 190px; }
     .ok-warn { font-size: 14px; color: var(--muted); max-width: 680px; margin: 26px auto 0; }
@@ -52,6 +86,8 @@
     @media (prefers-reduced-motion: reduce) {
       .ok-badge::after { animation: none; opacity: 0; }
       .ok-badge svg path { animation: none; stroke-dashoffset: 0; }
+      .ok-steps .ok-step > .ok-num { animation: none; }
+      .ok-steps .ok-step { transition: none; }
     }
     @media (max-width: 640px) { .ok-hero { padding-top: 44px; } .ok-keys .btn { width: 100%; } }
   </style>
@@ -94,18 +130,21 @@
         <h2>What to do now</h2>
         <p class="muted">Three short steps and your plan is active in the app.</p>
       </div>
-      <div class="steps">
-        <div class="card step">
+      <div class="steps ok-steps">
+        <div class="card ok-step">
+          <span class="ok-num" aria-hidden="true">1</span>
           <h3>Check your email</h3>
           <p>Your receipt and your <b>license key</b> arrive within a few minutes. Nothing after ten minutes? Look in <b>Spam</b> or <b>Promotions</b>, then write to support.</p>
           <p class="ok-card-extra">The email comes from our checkout provider <b>Creem</b> — that's real, don't delete it.</p>
         </div>
-        <div class="card step">
+        <div class="card ok-step">
+          <span class="ok-num" aria-hidden="true">2</span>
           <h3>Open the app</h3>
           <p>Go to <b>Store → Have a code? Redeem it</b> (or the code box in <b>Settings</b>), paste the key and confirm. Your plan unlocks immediately.</p>
           <p class="ok-card-extra">If the app was open while you paid, it may already have unlocked itself — the code still works as a backup.</p>
         </div>
-        <div class="card step">
+        <div class="card ok-step">
+          <span class="ok-num" aria-hidden="true">3</span>
           <h3>Start learning</h3>
           <p>Every house on the Cyber Trail, more CyberAi answers each day and your monthly coins are ready. Your purchase follows your account to a new phone.</p>
           <p class="ok-card-extra">Tip: save the email — the same key restores your plan after a reinstall.</p>
