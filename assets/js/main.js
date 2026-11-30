@@ -295,23 +295,4 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (!dWin.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
   });
 
-  // ── The coin vaults: a tap makes one hop, wiggle and spin its dial (like the app). ──
-  document.querySelectorAll(".vault-art").forEach((art) => {
-    let t = 0;
-    art.addEventListener("click", () => {
-      const box = art.closest(".vault-box");
-      if (!box) return;
-      box.classList.remove("tapped");
-      void box.offsetWidth; // restart the animation
-      box.classList.add("tapped");
-      const outer = art.querySelector(".v-dial-o");
-      if (outer) {
-        const deg = (Number(outer.dataset.deg) || 0) + 180;
-        outer.dataset.deg = String(deg);
-        outer.style.transform = "rotate(" + deg + "deg)";
-      }
-      clearTimeout(t);
-      t = setTimeout(() => box.classList.remove("tapped"), 750);
-    });
-  });
 });
