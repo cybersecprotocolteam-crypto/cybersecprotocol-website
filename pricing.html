@@ -101,24 +101,20 @@
       margin-bottom: 12px;
     }
     
-    /* Vault improvements */
-    .vault-row {
-      margin-top: 36px;
-    }
-    
-    /* ── Coin vault boxes: the app's Store tiles, drawn again in SVG.
+    /* ── Coin vault deals: the app's Store tiles, drawn again in SVG.
+       Compact stacked deal rows: art | name + coins | price + button.
+       Deliberately small — great simple deals, not big cards.
        Page-local on purpose. ui.js adds .spot to every .card and .reveal to
        .reveal-me; these boxes use their own classes so nothing can collide
        (the lesson of success.html's stray step box). ── */
-    .vault-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 880px; margin: 0 auto; }
-    @media (max-width: 820px) { .vault-row { grid-template-columns: 1fr; max-width: 380px; } }
+    .vault-row { display: flex; flex-direction: column; gap: 10px; max-width: 720px; margin: 36px auto 0; }
     .vault-box {
-      position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
-      padding: 20px 14px 14px; border: 1px solid var(--line); border-radius: 16px;
+      position: relative; display: flex; align-items: center; gap: 14px;
+      padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px;
       background: linear-gradient(180deg, var(--panel), var(--bg-2));
       transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .4s ease;
     }
-    .vault-box:hover { transform: translateY(-3px); }
+    .vault-box:hover { transform: translateY(-2px); }
     /* The three looks, straight from the app's VaultLooks. */
     .vault-box[data-look="steel"] { --v-body:#4E6088; --v-side:#232E4B; --v-panel:#5D71A0; --v-neon:#22E3FF; --v-face:#C9D3EA; }
     .vault-box[data-look="violet"] { --v-body:#6A4FD0; --v-side:#33237A; --v-panel:#7C62E4; --v-neon:#FF7AE0; --v-face:#E2D9FF; }
@@ -127,13 +123,12 @@
     .vault-box[data-look="violet"]:hover { border-color: rgba(255,122,224,.5); box-shadow: 0 16px 40px rgba(255,122,224,.14); }
     .vault-box[data-look="gold"]:hover { border-color: rgba(255,211,93,.55); box-shadow: 0 16px 40px rgba(255,211,93,.16); }
     .vault-flag {
-      position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
-      font-size: 10px; font-weight: 900; letter-spacing: .07em; padding: 3px 10px;
-      border-radius: 999px; white-space: nowrap;
+      display: inline-block; font-size: 9px; font-weight: 900; letter-spacing: .07em; padding: 2px 8px;
+      border-radius: 999px; white-space: nowrap; vertical-align: middle;
     }
     .vault-flag.popular { background: rgba(61,220,151,.16); color: var(--mint); border: 1px solid rgba(61,220,151,.45); }
     .vault-flag.best { background: rgba(255,176,32,.16); color: var(--amber); border: 1px solid rgba(255,176,32,.5); }
-    .vault-art { position: relative; width: min(96px, 44%); -webkit-tap-highlight-color: transparent; margin-bottom: 4px; }
+    .vault-art { position: relative; width: 64px; flex: none; -webkit-tap-highlight-color: transparent; }
     .vault-svg { display: block; width: 100%; height: auto; pointer-events: none; }
     .v-dial, .v-dial-o { transform-box: fill-box; transform-origin: 50% 50%; }
     .v-dial { animation: v-creep 24s linear infinite; }          /* the dial tries a lock, a notch at a time */
@@ -160,13 +155,18 @@
       0% { opacity: 1; transform: rotate(var(--a)) translateX(6px) scale(1); }
       100% { opacity: 0; transform: rotate(var(--a)) translateX(42px) scale(.3); }
     }
-    .vault-name { margin-top: 2px; font-size: 17px; }
-    .vault-price { font-size: 21px; font-weight: 900; letter-spacing: -.5px; margin: 3px 0 1px; color: var(--text); }
-    .vault-coins { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; margin: 2px 0 4px; color: var(--muted); }
-    .vault-coins .v-coin { width: 17px; height: 17px; flex: none; }
-    .vault-bonus { min-height: 30px; display: flex; align-items: center; justify-content: center; padding: 0 2px;
-      font-size: 12.5px; font-weight: 800; color: var(--mint); margin: 0 0 10px; }
-    .vault-buy { width: 100%; margin-top: auto; padding: 9px 14px; font-size: 14px; border-radius: 12px; }
+    .vault-info { flex: 1 1 auto; min-width: 0; }
+    .vault-name { font-size: 15.5px; margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .vault-price { font-size: 20px; font-weight: 900; letter-spacing: -.5px; margin: 0; color: var(--text); line-height: 1; }
+    .vault-coins { font-weight: 800; font-size: 14.5px; margin: 3px 0 0; color: var(--text); }
+    .vault-bonus { font-size: 12px; font-weight: 800; color: var(--mint); margin: 3px 0 0; }
+    .vault-deal { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+    .vault-buy { width: auto; margin: 0; padding: 8px 20px; font-size: 13.5px; border-radius: 10px; white-space: nowrap; }
+    @media (max-width: 540px) {
+      .vault-box { flex-wrap: wrap; gap: 10px; }
+      .vault-info { flex: 1 1 150px; }
+      .vault-deal { flex: 1 1 100%; flex-direction: row; align-items: center; justify-content: space-between; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .v-dial, .v-pulse, .vault-box.tapped .v-spark { animation: none !important; }
       .vault-box, .vault-svg, .v-dial-o { transition: none; }
@@ -273,14 +273,17 @@
           <span class="v-spark" style="--a:140deg;--i:2"></span>
           <span class="v-spark" style="--a:215deg;--i:3"></span>
         </div>
-        <h3 class="vault-name">Small vault</h3>
-        <p class="vault-coins">40 coins</p>
-        <p class="vault-price">$1.99</p>
-        <p class="vault-bonus"></p>
-        <a class="btn btn-primary vault-buy" data-offer="vault_small" href="#">Buy</a>
+        <div class="vault-info">
+          <h3 class="vault-name">Small vault</h3>
+          <p class="vault-coins">40 coins</p>
+          <p class="vault-bonus"></p>
+        </div>
+        <div class="vault-deal">
+          <p class="vault-price">$1.99</p>
+          <a class="btn btn-primary vault-buy" data-offer="vault_small" href="#">Buy</a>
+        </div>
       </article>
       <article class="vault-box reveal-me" data-look="violet">
-        <span class="vault-flag popular">POPULAR</span>
         <div class="vault-art" aria-hidden="true">
           <svg class="vault-svg" viewBox="0 0 130 120">
             <defs><linearGradient id="vs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
@@ -310,14 +313,17 @@
           <span class="v-spark" style="--a:140deg;--i:2"></span>
           <span class="v-spark" style="--a:215deg;--i:3"></span>
         </div>
-        <h3 class="vault-name">Big vault</h3>
-        <p class="vault-coins">120 coins</p>
-        <p class="vault-price">$4.99</p>
-        <p class="vault-bonus">+20% more coins for your money</p>
-        <a class="btn btn-primary vault-buy" data-offer="vault_big" href="#">Buy</a>
+        <div class="vault-info">
+          <h3 class="vault-name">Big vault <span class="vault-flag popular">POPULAR</span></h3>
+          <p class="vault-coins">120 coins</p>
+          <p class="vault-bonus">+20% more coins for your money</p>
+        </div>
+        <div class="vault-deal">
+          <p class="vault-price">$4.99</p>
+          <a class="btn btn-primary vault-buy" data-offer="vault_big" href="#">Buy</a>
+        </div>
       </article>
       <article class="vault-box reveal-me" data-look="gold">
-        <span class="vault-flag best">BEST VALUE</span>
         <div class="vault-art" aria-hidden="true">
           <svg class="vault-svg" viewBox="0 0 130 120">
             <defs><linearGradient id="vs3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
@@ -347,11 +353,15 @@
           <span class="v-spark" style="--a:140deg;--i:2"></span>
           <span class="v-spark" style="--a:215deg;--i:3"></span>
         </div>
-        <h3 class="vault-name">Mega vault</h3>
-        <p class="vault-coins">300 coins</p>
-        <p class="vault-price">$9.99</p>
-        <p class="vault-bonus">+49% more coins for your money</p>
-        <a class="btn btn-primary vault-buy" data-offer="vault_mega" href="#">Buy</a>
+        <div class="vault-info">
+          <h3 class="vault-name">Mega vault <span class="vault-flag best">BEST VALUE</span></h3>
+          <p class="vault-coins">300 coins</p>
+          <p class="vault-bonus">+49% more coins for your money</p>
+        </div>
+        <div class="vault-deal">
+          <p class="vault-price">$9.99</p>
+          <a class="btn btn-primary vault-buy" data-offer="vault_mega" href="#">Buy</a>
+        </div>
       </article>
     </div>
     <div class="prose" style="margin:36px auto 0">
