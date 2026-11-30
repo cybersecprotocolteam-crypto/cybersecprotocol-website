@@ -271,6 +271,7 @@
             <span>✓ 40 coins · Unlock 5+ lessons</span>
           </div>
         </div>
+        <a class="btn btn-primary vault-buy" data-offer="vault_small" href="#">Coming soon</a>
       </div>
 
       <div class="step-card active" data-vault="big">
@@ -287,6 +288,7 @@
             <span>✓ 120 coins · +20% bonus value</span>
           </div>
         </div>
+        <a class="btn btn-primary vault-buy" data-offer="vault_big" href="#">Coming soon</a>
       </div>
 
       <div class="step-card active" data-vault="mega">
@@ -303,6 +305,7 @@
             <span>✓ 300 coins · +49% bonus value</span>
           </div>
         </div>
+        <a class="btn btn-primary vault-buy" data-offer="vault_mega" href="#">Coming soon</a>
       </div>
     </div>
 
@@ -429,7 +432,27 @@
         font-weight: 600;
         color: var(--accent);
       }
-      
+
+      .step-boxes .step-card .vault-buy {
+        margin-top: 20px;
+        padding: 8px 20px;
+        font-size: 13px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #8b7cf6, #22e3ff);
+        color: rgba(255,255,255,0.7);
+        border: none;
+        cursor: not-allowed;
+        text-decoration: none;
+        display: inline-block;
+        width: auto;
+        opacity: 0.85;
+      }
+      .step-boxes .step-card .vault-buy:hover {
+        background: linear-gradient(135deg, #8b7cf6, #22e3ff);
+        color: rgba(255,255,255,0.9);
+        box-shadow: 0 0 12px rgba(34,227,255,0.35);
+      }
+
       @keyframes stepFadeUp {
         from {
           opacity: 0;
@@ -448,129 +471,7 @@
       }
     </style>
 
-    <div class="vaults-horizontal">
-      <article class="vault-box reveal-me" data-look="steel">
-        <div class="vault-art" aria-hidden="true">
-          <svg class="vault-svg" viewBox="0 0 130 120">
-            <defs><linearGradient id="vs1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
-            <ellipse cx="65" cy="107" rx="50" ry="6.5" fill="#000" opacity=".35"/>
-            <rect x="32" y="95" width="20" height="10" rx="5" fill="var(--v-side)"/>
-            <rect x="78" y="95" width="20" height="10" rx="5" fill="var(--v-side)"/>
-            <rect x="30" y="16" width="76" height="72" rx="9" fill="var(--v-side)"/>
-            <rect x="24" y="22" width="76" height="72" rx="9" fill="var(--v-body)"/>
-            <rect x="24" y="22" width="76" height="72" rx="9" fill="url(#vs1)"/>
-            <rect x="31" y="29" width="62" height="58" rx="7" fill="var(--v-panel)"/>
-            <path d="M62 31l7 2.6v5.2c0 4.4-3 7.7-7 8.9-4-1.2-7-4.5-7-8.9v-5.2z" fill="var(--v-face)" opacity=".85"/>
-            <g class="v-dial-o"><g class="v-dial">
-              <circle class="v-pulse" cx="62" cy="63" r="20" fill="var(--v-neon)" opacity=".14"/>
-              <circle cx="62" cy="63" r="16" fill="none" stroke="var(--v-neon)" stroke-width="3"/>
-              <circle cx="62" cy="63" r="11" fill="none" stroke="var(--v-neon)" stroke-width="1.5" opacity=".55"/>
-              <path d="M46 63h5M73 63h5M62 47v5M62 74v5" stroke="var(--v-neon)" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="62" cy="63" r="4.5" fill="var(--v-neon)"/>
-            </g></g>
-            <rect x="84" y="57" width="5" height="13" rx="2.5" fill="var(--v-face)"/>
-            <circle cx="37" cy="35" r="2" fill="var(--v-face)" opacity=".6"/>
-            <circle cx="87" cy="35" r="2" fill="var(--v-face)" opacity=".6"/>
-            <circle cx="37" cy="81" r="2" fill="var(--v-face)" opacity=".6"/>
-            <circle cx="87" cy="81" r="2" fill="var(--v-face)" opacity=".6"/>
-          </svg>
-          <span class="v-spark" style="--a:-45deg;--i:0"></span>
-          <span class="v-spark" style="--a:25deg;--i:1"></span>
-          <span class="v-spark" style="--a:140deg;--i:2"></span>
-          <span class="v-spark" style="--a:215deg;--i:3"></span>
-        </div>
-        <div class="vault-info">
-          <h3 class="vault-name">Small vault</h3>
-          <p class="vault-coins">40 coins</p>
-          <p class="vault-bonus"></p>
-        </div>
-        <div class="vault-deal">
-          <p class="vault-price">$1.99</p>
-          <a class="btn btn-primary vault-buy" data-offer="vault_small" href="#">Buy</a>
-        </div>
-      </article>
-      <article class="vault-box reveal-me" data-look="violet">
-        <div class="vault-art" aria-hidden="true">
-          <svg class="vault-svg" viewBox="0 0 130 120">
-            <defs><linearGradient id="vs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
-            <ellipse cx="65" cy="107" rx="50" ry="6.5" fill="#000" opacity=".35"/>
-            <rect x="32" y="95" width="20" height="10" rx="5" fill="var(--v-side)"/>
-            <rect x="78" y="95" width="20" height="10" rx="5" fill="var(--v-side)"/>
-            <rect x="30" y="16" width="76" height="72" rx="9" fill="var(--v-side)"/>
-            <rect x="24" y="22" width="76" height="72" rx="9" fill="var(--v-body)"/>
-            <rect x="24" y="22" width="76" height="72" rx="9" fill="url(#vs2)"/>
-            <rect x="31" y="29" width="62" height="58" rx="7" fill="var(--v-panel)"/>
-            <path d="M62 31l7 2.6v5.2c0 4.4-3 7.7-7 8.9-4-1.2-7-4.5-7-8.9v-5.2z" fill="var(--v-face)" opacity=".85"/>
-            <g class="v-dial-o"><g class="v-dial">
-              <circle class="v-pulse" cx="62" cy="63" r="20" fill="var(--v-neon)" opacity=".14"/>
-              <circle cx="62" cy="63" r="16" fill="none" stroke="var(--v-neon)" stroke-width="3"/>
-              <circle cx="62" cy="63" r="11" fill="none" stroke="var(--v-neon)" stroke-width="1.5" opacity=".55"/>
-              <path d="M46 63h5M73 63h5M62 47v5M62 74v5" stroke="var(--v-neon)" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="62" cy="63" r="4.5" fill="var(--v-neon)"/>
-            </g></g>
-            <rect x="84" y="57" width="5" height="13" rx="2.5" fill="var(--v-face)"/>
-            <circle cx="37" cy="35" r="2" fill="var(--v-face)" opacity=".6"/>
-            <circle cx="87" cy="35" r="2" fill="var(--v-face)" opacity=".6"/>
-            <circle cx="37" cy="81" r="2" fill="var(--v-face)" opacity=".6"/>
-            <circle cx="87" cy="81" r="2" fill="var(--v-face)" opacity=".6"/>
-          </svg>
-          <span class="v-spark" style="--a:-45deg;--i:0"></span>
-          <span class="v-spark" style="--a:25deg;--i:1"></span>
-          <span class="v-spark" style="--a:140deg;--i:2"></span>
-          <span class="v-spark" style="--a:215deg;--i:3"></span>
-        </div>
-        <div class="vault-info">
-          <h3 class="vault-name">Big vault <span class="vault-flag popular">POPULAR</span></h3>
-          <p class="vault-coins">120 coins</p>
-          <p class="vault-bonus">+20% more coins for your money</p>
-        </div>
-        <div class="vault-deal">
-          <p class="vault-price">$4.99</p>
-          <a class="btn btn-primary vault-buy" data-offer="vault_big" href="#">Buy</a>
-        </div>
-      </article>
-      <article class="vault-box reveal-me" data-look="gold">
-        <div class="vault-art" aria-hidden="true">
-          <svg class="vault-svg" viewBox="0 0 130 120">
-            <defs><linearGradient id="vs3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
-            <ellipse cx="65" cy="107" rx="50" ry="6.5" fill="#000" opacity=".35"/>
-            <rect x="32" y="95" width="20" height="10" rx="5" fill="var(--v-side)"/>
-            <rect x="78" y="95" width="20" height="10" rx="5" fill="var(--v-side)"/>
-            <rect x="30" y="16" width="76" height="72" rx="9" fill="var(--v-side)"/>
-            <rect x="24" y="22" width="76" height="72" rx="9" fill="var(--v-body)"/>
-            <rect x="24" y="22" width="76" height="72" rx="9" fill="url(#vs3)"/>
-            <rect x="31" y="29" width="62" height="58" rx="7" fill="var(--v-panel)"/>
-            <path d="M62 31l7 2.6v5.2c0 4.4-3 7.7-7 8.9-4-1.2-7-4.5-7-8.9v-5.2z" fill="var(--v-face)" opacity=".85"/>
-            <g class="v-dial-o"><g class="v-dial">
-              <circle class="v-pulse" cx="62" cy="63" r="20" fill="var(--v-neon)" opacity=".14"/>
-              <circle cx="62" cy="63" r="16" fill="none" stroke="var(--v-neon)" stroke-width="3"/>
-              <circle cx="62" cy="63" r="11" fill="none" stroke="var(--v-neon)" stroke-width="1.5" opacity=".55"/>
-              <path d="M46 63h5M73 63h5M62 47v5M62 74v5" stroke="var(--v-neon)" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="62" cy="63" r="4.5" fill="var(--v-neon)"/>
-            </g></g>
-            <rect x="84" y="57" width="5" height="13" rx="2.5" fill="var(--v-face)"/>
-            <circle cx="37" cy="35" r="2" fill="var(--v-face)" opacity=".6"/>
-            <circle cx="87" cy="35" r="2" fill="var(--v-face)" opacity=".6"/>
-            <circle cx="37" cy="81" r="2" fill="var(--v-face)" opacity=".6"/>
-            <circle cx="87" cy="81" r="2" fill="var(--v-face)" opacity=".6"/>
-          </svg>
-          <span class="v-spark" style="--a:-45deg;--i:0"></span>
-          <span class="v-spark" style="--a:25deg;--i:1"></span>
-          <span class="v-spark" style="--a:140deg;--i:2"></span>
-          <span class="v-spark" style="--a:215deg;--i:3"></span>
-        </div>
-        <div class="vault-info">
-          <h3 class="vault-name">Mega vault <span class="vault-flag best">BEST VALUE</span></h3>
-          <p class="vault-coins">300 coins</p>
-          <p class="vault-bonus">+49% more coins for your money</p>
-        </div>
-        <div class="vault-deal">
-          <p class="vault-price">$9.99</p>
-          <a class="btn btn-primary vault-buy" data-offer="vault_mega" href="#">Buy</a>
-        </div>
-      </article>
-    </div>
-    </div>
+
     <div class="prose" style="margin:36px auto 0">
       <h3>How buying works</h3>
       <ol>
