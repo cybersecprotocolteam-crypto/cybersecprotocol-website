@@ -139,8 +139,6 @@
       border-radius: 50%; background: var(--v-neon); box-shadow: 0 0 8px var(--v-neon);
       opacity: 0; pointer-events: none;
     }
-    .vault-box.tapped .vault-svg { animation: v-tap .7s cubic-bezier(.3,.7,.4,1); }
-    .vault-box.tapped .v-spark { animation: v-spark .65s ease-out forwards; animation-delay: calc(var(--i) * 45ms); }
     @keyframes v-creep { to { transform: rotate(360deg); } }
     @keyframes v-pulse { 0%, 100% { opacity: .10; } 50% { opacity: .26; } }
     @keyframes v-tap {
@@ -162,13 +160,29 @@
     .vault-bonus { font-size: 12px; font-weight: 800; color: var(--mint); margin: 3px 0 0; }
     .vault-deal { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
     .vault-buy { width: auto; margin: 0; padding: 8px 20px; font-size: 13.5px; border-radius: 10px; white-space: nowrap; }
+
+    /* Vaults side by side (horizontal) instead of stacked vertically */
+    .vaults-horizontal {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      max-width: 1100px;
+      margin: 36px auto 0;
+    }
+    .vaults-horizontal .vault-box {
+      flex: 0 0 auto;
+      width: min(320px, 100%);
+      max-width: 340px;
+    }
     @media (max-width: 540px) {
       .vault-box { flex-wrap: wrap; gap: 10px; }
       .vault-info { flex: 1 1 150px; }
       .vault-deal { flex: 1 1 100%; flex-direction: row; align-items: center; justify-content: space-between; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .v-dial, .v-pulse, .vault-box.tapped .v-spark { animation: none !important; }
+      .v-dial, .v-pulse { animation: none !important; }
       .vault-box, .vault-svg, .v-dial-o { transition: none; }
     }
   </style>
@@ -434,6 +448,7 @@
       }
     </style>
 
+    <div class="vaults-horizontal">
       <article class="vault-box reveal-me" data-look="steel">
         <div class="vault-art" aria-hidden="true">
           <svg class="vault-svg" viewBox="0 0 130 120">
@@ -554,6 +569,7 @@
           <a class="btn btn-primary vault-buy" data-offer="vault_mega" href="#">Buy</a>
         </div>
       </article>
+    </div>
     </div>
     <div class="prose" style="margin:36px auto 0">
       <h3>How buying works</h3>
