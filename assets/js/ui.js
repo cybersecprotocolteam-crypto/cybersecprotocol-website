@@ -98,7 +98,7 @@
   var prose = $(".prose");
   if (prose) {
     var heads = $$("h2", prose);
-    if (heads.length >= 3 && innerWidth > 960 && !$(".toc-rail")) {
+    if (heads.length >= 3 && innerWidth > 960 && !$(".toc, .toc-rail")) {
       var wrap = prose.parentElement;
       var rail = el("nav", "toc-rail"); rail.setAttribute("aria-label", "On this page"); rail.appendChild(el("b", "", "On this page"));
       heads.forEach(function (h, i) {
@@ -108,10 +108,12 @@
       var grid = el("div", "wrap has-toc"); wrap.parentNode.insertBefore(grid, wrap); grid.appendChild(wrap); grid.appendChild(rail);
       wrap.classList.remove("wrap"); wrap.style.maxWidth = "none";
       var links = $$("a", rail);
-      var spy = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (l) { l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id); }); } });
-      }, { rootMargin: "-90px 0px -65% 0px" });
-      heads.forEach(function (h) { spy.observe(h); });
+      if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (l) { l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id); }); } });
+        }, { rootMargin: "-90px 0px -65% 0px" });
+        heads.forEach(function (h) { spy.observe(h); });
+      }
     }
   }
 

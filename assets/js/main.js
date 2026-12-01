@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelectorAll("[data-plan]").forEach((a) => {
         const key = a.dataset.plan + "_" + period;
         const url = CHECKOUT[key];
-        if (url) { a.href = url; a.removeAttribute("aria-disabled"); a.textContent = "Get " + a.dataset.label; }
+        if (url) { a.href = url; a.removeAttribute("aria-disabled"); a.textContent = "Subscribe to " + a.dataset.label; }
         else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Coming soon"; }
       });
     };
