@@ -55,7 +55,7 @@
       <article class="card" id="apk">
         <span data-release-status="apk" class="status soon">First release coming soon</span>
         <h2 style="font-size:26px;margin-top:12px">APK (direct download)</h2>
-        <p class="muted">For phones without Google Play, or if you prefer to install it yourself. If you already installed the app from Google Play, continue updating it through Google Play: this APK uses a different signing key and cannot be installed over it. Uninstalling the existing app can erase data stored on your phone.</p>
+        <p class="muted">For phones without Google Play, or if you prefer to install it yourself. If you already installed the app from Google Play, continue updating through Google Play. Android may reject an APK from another source if its signing key differs. Uninstalling the existing app can erase data stored on your phone.</p>
         <dl class="meta">
           <dt>Version</dt><dd data-release="version">1.0.0</dd>
           <dt>Size</dt><dd data-release="size">Published with the first release</dd>
@@ -80,7 +80,7 @@
         <li>Open it. Android asks to allow your browser or file app to install apps: allow it for this once.</li>
         <li>After installing, go back to <b>Settings &gt; Apps &gt; Special access &gt; Install unknown apps</b> and switch that permission off again.</li>
       </ol>
-      <p>Updates: the app checks this website for a newer version and installs it only if the file has the right fingerprint, the same package name and the same signing key. Android always asks you before installing.</p>
+      <p>For direct-install updates, the app can check for a newer version when its update service is configured. An update must pass the checksum, package, version and signing checks before Android is asked to install it.</p>
     </div>
     <div>
       <div class="card">
