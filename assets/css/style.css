@@ -142,6 +142,22 @@ h1 .grad { background: linear-gradient(90deg, var(--teal), var(--violet)); -webk
 .trust span { display: inline-flex; align-items: center; gap: 8px; }
 .trust svg { width: 18px; height: 18px; color: var(--mint); }
 
+/* Clear starting points for visitors, including on small screens. */
+.start-paths { padding: 28px 0 46px; }
+.start-paths-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; }
+.start-paths-heading h2 { margin: 0; font-size: clamp(27px, 3vw, 36px); }
+.start-paths-heading p { max-width: 340px; margin: 0; color: var(--muted); }
+.start-paths-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.start-path { display: flex; gap: 15px; padding: 22px; color: var(--text); border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, var(--panel), var(--bg-2)); transition: border-color .2s, transform .2s; }
+.start-path:hover { text-decoration: none; border-color: var(--teal); transform: translateY(-3px); }
+.path-icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: rgba(34, 227, 255, .12); color: var(--teal); font-size: 13px; font-weight: 800; }
+.start-path strong, .start-path small, .start-path b { display: block; }
+.start-path strong { font-size: 18px; line-height: 1.25; }
+.start-path small { color: var(--muted); font-size: 14px; margin: 8px 0 14px; }
+.start-path b { color: var(--teal); font-size: 14px; }
+@media (max-width: 760px) { .start-paths-heading { display: block; } .start-paths-heading p { margin-top: 10px; } .start-paths-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .start-path { transition: none; } .start-path:hover { transform: none; } }
+
 /* Sections */
 section { padding: 64px 0; }
 .section-head { max-width: 720px; margin: 0 0 36px; }
