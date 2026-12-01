@@ -21,7 +21,7 @@ const RELEASE = {
 
 // Checkout links, filled in once the Creem products exist. Empty = "soon".
 const CHECKOUT = {
-  elite_month: "", elite_year: "",
+  elite_month: "https://www.creem.io/payment/prod_2ltWkw9drV6QJ8aTucQejg", elite_year: "https://www.creem.io/product/prod_2PvwZUkjwpyeikSmcmJgbd",
   vault_small: "", vault_big: "", vault_mega: "",
   // Support the project (a small thank-you with the Supporter badge): the first thing to open.
   tip_1: "", tip_2: "", tip_3: "",
@@ -107,6 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
         el.innerHTML = period === "year" ? el.dataset.yearPrice + " <small>/ year</small>" : el.dataset.month + " <small>/ month</small>";
       });
       document.querySelectorAll("[data-per-month]").forEach((el) => { el.hidden = period !== "year"; });
+      document.querySelectorAll("[data-billing-art]").forEach((el) => { el.hidden = el.dataset.billingArt !== period; });
       document.querySelectorAll("[data-plan]").forEach((a) => {
         const key = a.dataset.plan + "_" + period;
         const url = CHECKOUT[key];
