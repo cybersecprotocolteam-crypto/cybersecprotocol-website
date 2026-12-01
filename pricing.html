@@ -20,10 +20,8 @@
     .price-card.featured {
       position: relative;
       background: linear-gradient(135deg, rgba(139, 124, 246, 0.08) 0%, rgba(34, 227, 255, 0.08) 100%);
-      border: 2px solid;
-      border-image: linear-gradient(135deg, #8b7cf6, #22e3ff) 1;
+      border: 1px solid #8b7cf6;
       border-radius: 20px;
-      transform: scale(1.05);
       box-shadow: 0 20px 60px rgba(139, 124, 246, 0.25);
     }
     
@@ -69,7 +67,7 @@
     }
     
     .price-card.featured:hover {
-      transform: scale(1.07) translateY(-5px);
+      transform: translateY(-5px);
       box-shadow: 0 25px 70px rgba(139, 124, 246, 0.35);
     }
     
@@ -85,6 +83,13 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 25px rgba(139, 124, 246, 0.4);
     }
+    .plan-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 84px; }
+    .plan-heading h3 { margin: 0; }
+    .plan-art { width: 84px; height: 84px; object-fit: contain; flex: none; }
+    .plan-art[hidden] { display: none; }
+    .price-card .ticks { flex: 1; }
+    .plan-kicker { display: block; color: var(--muted); font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    @media (prefers-reduced-motion: reduce) { .price-card, .btn-primary { transition: none; } .price-card:hover, .price-card.featured:hover, .btn-primary:hover { transform: none; } }
     
     /* Section spacing improvements */
     section.band {
@@ -217,7 +222,7 @@
     <div class="center"><div class="toggle" role="group" aria-label="Billing period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Yearly · 4 months free</button></div></div>
     <div class="grid grid-2">
       <article class="card price-card">
-        <h3>Free</h3>
+        <div class="plan-heading"><div><span class="plan-kicker">Start learning</span><h3>Free</h3></div></div>
         <div class="price">$0</div>
         <p class="muted">Everything you need to start learning.</p>
         <ul class="ticks">
@@ -231,8 +236,7 @@
         <a class="btn btn-ghost" href="/download.html">Download free</a>
       </article>
       <article class="card price-card featured">
-        <span class="badge">🌟 Most Popular</span>
-        <h3>Elite</h3>
+        <div class="plan-heading"><div><span class="plan-kicker">More ways to learn</span><h3>Elite</h3></div><img class="plan-art" data-billing-art="month" src="/assets/img/plans/elite-monthly.png" alt="" width="84" height="84"><img class="plan-art" data-billing-art="year" src="/assets/img/plans/elite-yearly.png" alt="" width="84" height="84" hidden></div>
         <div class="price" data-month="$5.00" data-year-price="$40.00">$5.00 <small>/ month</small></div>
         <p class="note" data-per-month hidden>That is $3.33 a month: four months free.</p>
         <ul class="ticks">
