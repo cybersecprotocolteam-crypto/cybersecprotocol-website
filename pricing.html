@@ -274,7 +274,7 @@
             <span>✓ 40 coins · Unlock 5+ lessons</span>
           </div>
         </div>
-        <a class="btn btn-primary vault-buy" data-offer="vault_small" href="https://www.creem.io/product/prod_51zUdzu3JQtsJgFrAkIRlE">Buy Small Vault</a>
+        <a class="btn btn-primary vault-buy" data-offer="vault_small" href="https://www.creem.io/product/prod_51zUdzu3JQtsJgFrAkIRlE">Get 40 Coins · $1.99</a>
       </div>
 
       <div class="step-card active" data-vault="big">
@@ -291,7 +291,7 @@
             <span>✓ 120 coins · +20% bonus value</span>
           </div>
         </div>
-        <a class="btn btn-primary vault-buy" data-offer="vault_big" href="https://www.creem.io/product/prod_5GkarqbBuUJRK4HkRBZiSV">Buy Big Vault</a>
+        <a class="btn btn-primary vault-buy" data-offer="vault_big" href="https://www.creem.io/product/prod_5GkarqbBuUJRK4HkRBZiSV">Get 120 Coins · $4.99</a>
       </div>
 
       <div class="step-card active" data-vault="mega">
@@ -308,7 +308,7 @@
             <span>✓ 300 coins · +49% bonus value</span>
           </div>
         </div>
-        <a class="btn btn-primary vault-buy" data-offer="vault_mega" href="https://www.creem.io/product/prod_4PZR87KNCQVbeNFiILWe7e">Buy Mega Vault</a>
+        <a class="btn btn-primary vault-buy" data-offer="vault_mega" href="https://www.creem.io/product/prod_4PZR87KNCQVbeNFiILWe7e">Get 300 Coins · $9.99</a>
       </div>
     </div>
 
@@ -444,11 +444,17 @@
         background: linear-gradient(135deg, #8b7cf6, #22e3ff);
         color: rgba(255,255,255,0.7);
         border: none;
-        cursor: not-allowed;
+        cursor: pointer;
         text-decoration: none;
         display: inline-block;
         width: auto;
-        opacity: 0.85;
+        opacity: 1;
+        color: #fff;
+        font-weight: 700;
+      }
+      .step-boxes .step-card .vault-buy[aria-disabled="true"] {
+        cursor: not-allowed;
+        opacity: 0.65;
       }
       .step-boxes .step-card .vault-buy:hover {
         background: linear-gradient(135deg, #8b7cf6, #22e3ff);
