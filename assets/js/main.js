@@ -22,7 +22,7 @@ const RELEASE = {
 // Checkout links, filled in once the Creem products exist. Empty = "soon".
 const CHECKOUT = {
   elite_month: "https://www.creem.io/payment/prod_2ltWkw9drV6QJ8aTucQejg", elite_year: "https://www.creem.io/product/prod_2PvwZUkjwpyeikSmcmJgbd",
-  vault_small: "", vault_big: "", vault_mega: "",
+  vault_small: "https://www.creem.io/product/prod_51zUdzu3JQtsJgFrAkIRlE", vault_big: "https://www.creem.io/product/prod_5GkarqbBuUJRK4HkRBZiSV", vault_mega: "",
   // Support the project (a small thank-you with the Supporter badge): the first thing to open.
   tip_1: "", tip_2: "", tip_3: "",
   // Pay-what-you-want: the Creem product's minimum must also be 0.99 (the website checks it first).
