@@ -1,4 +1,4 @@
-# Thanks — $0.99 tip (Creem key: `tip_1`)
+# Thanks — $1.00 tip (Creem key: `tip_1`)
 
 > Small thank-you tip icon for a cybersecurity learning app. A warm amber
 > coffee cup on a saucer with gentle steam wisps, a tiny glowing heart
