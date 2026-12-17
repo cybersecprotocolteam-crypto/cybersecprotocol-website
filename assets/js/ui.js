@@ -142,7 +142,7 @@
     ["🧠", "Free quiz", "Try ten questions", "/quiz.html", "test practice"],
     ["🗺️", "Learn cybersecurity", "A beginner guide", "/learn-cybersecurity.html", "guide beginner start"],
     ["🧭", "Basics roadmap", "What to learn first", "/cybersecurity-roadmap.html", "path steps"],
-    ["🤖", "CyberAi", "The study partner", "/cyberai.html", "ai gemini assistant chat"],
+    ["🤖", "CyberAi", "The study partner", "/cyberai.html", "ai claude anthropic assistant chat"],
     ["🔒", "Privacy policy", "What we keep and why", "/privacy.html", "data"],
     ["🌐", "Internet use", "When the app uses the internet", "/internet.html", "network"],
     ["📜", "Terms of use", "The rules", "/terms.html", "legal"],

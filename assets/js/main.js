@@ -24,9 +24,9 @@ const CHECKOUT = {
   elite_month: "https://www.creem.io/payment/prod_2ltWkw9drV6QJ8aTucQejg", elite_year: "https://www.creem.io/product/prod_2PvwZUkjwpyeikSmcmJgbd",
   vault_small: "https://www.creem.io/product/prod_51zUdzu3JQtsJgFrAkIRlE", vault_big: "https://www.creem.io/product/prod_5GkarqbBuUJRK4HkRBZiSV", vault_mega: "https://www.creem.io/product/prod_4PZR87KNCQVbeNFiILWe7e",
   // Support the project (a small thank-you with the Supporter badge): the first thing to open.
-  tip_1: "", tip_2: "", tip_3: "",
-  // Pay-what-you-want: the Creem product's minimum must also be 0.99 (the website checks it first).
-  tip_custom: "",
+  tip_1: "https://www.creem.io/product/prod_5tXiiL1Dd3eh188nxpbzq", tip_2: "https://www.creem.io/product/prod_63TOp3UsTMDNRDKVB60CIs", tip_3: "https://www.creem.io/product/prod_LIf0tCh7LBvyWlB8fBPSY",
+  // Pay-what-you-want: the Creem product's minimum must also be 1.00 (the website checks it first).
+  tip_custom: "https://www.creem.io/product/prod_6DdFWFuqo1UZqKPSfaBvCl",
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -137,15 +137,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const tipError = document.getElementById("tip-amount-error");
   const tipButton = document.querySelector("[data-offer='tip_custom']");
   if (tipInput && tipError && tipButton) {
-    const MIN = 0.99, MAX = 500;
+    const MIN = 1.00, MAX = 500;
     const fail = (msg) => { tipError.textContent = msg; tipError.hidden = false; tipInput.setAttribute("aria-invalid", "true"); return false; };
     const pass = () => { tipError.hidden = true; tipInput.removeAttribute("aria-invalid"); return true; };
     const check = () => {
       const raw = tipInput.value.trim().replace(",", ".").replace(/^\$/, "");
-      if (raw === "") return fail("Enter an amount first (minimum $0.99).");
+      if (raw === "") return fail("Enter an amount first (minimum $1.00).");
       const n = Number(raw);
       if (!Number.isFinite(n)) return fail("Enter a number, like 3 or 4.50.");
-      if (n < MIN) return fail("$0.99 is the minimum a card payment allows.");
+      if (n < MIN) return fail("$1.00 is the minimum a card payment allows.");
       if (n > MAX) return fail("That looks too large. For anything above $500, please write to support@cybersecprotocol.app.");
       return pass();
     };
@@ -159,18 +159,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // ── The support window: the app's Donate screen, as a special window on the site.
   //    Opened by anything with [data-support] (the pricing page's button and every
   //    footer's link). It carries the app's three tips and the custom amount, and
-  //    opens Creem's checkout when the link exists — "Opens soon" until it does.
+  //    opens Creem's checkout when the matching link exists.
   const TIPS = [
-    { key: "tip_1", emoji: "☕", name: "Thanks", price: "$0.99", color: "#FFB86B" },
+    { key: "tip_1", emoji: "☕", name: "Thanks", price: "$1.00", color: "#FFB86B" },
     { key: "tip_2", emoji: "🍕", name: "Big thanks", price: "$2.99", color: "#FF7AC6" },
     { key: "tip_3", emoji: "🦸", name: "Hero", price: "$4.99", color: "#8B5CF6" },
   ];
   const dAmountError = (raw) => {
     const v = String(raw == null ? "" : raw).trim().replace(",", ".").replace(/^\$/, "");
-    if (v === "") return "Enter an amount first (minimum $0.99).";
+    if (v === "") return "Enter an amount first (minimum $1.00).";
     const n = Number(v);
     if (!Number.isFinite(n)) return "Enter a number, like 3 or 4.50.";
-    if (n < 0.99) return "$0.99 is the minimum a card payment allows.";
+    if (n < 1.00) return "$1.00 is the minimum a card payment allows.";
     if (n > 500) return "That looks too large. For anything above $500, please write to support@cybersecprotocol.app.";
     return "";
   };
@@ -196,16 +196,18 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       input.removeAttribute("aria-invalid");
       const n = Number(input.value.trim().replace(",", ".").replace(/^\$/, ""));
-      if (!CHECKOUT.tip_custom) { cta.setAttribute("aria-disabled", "true"); cta.textContent = "Opens soon"; }
-      else { cta.removeAttribute("aria-disabled"); cta.textContent = "Send: $" + n.toFixed(2); }
+      cta.textContent = "Donate $" + n.toFixed(2);
+      if (!CHECKOUT.tip_custom) cta.setAttribute("aria-disabled", "true");
+      else cta.removeAttribute("aria-disabled");
       return;
     }
     if (err) err.hidden = true;
     if (input) input.removeAttribute("aria-invalid");
     const t = TIPS[dPicked];
     cta.style.setProperty("--dc", t.color);
-    if (!CHECKOUT[t.key]) { cta.setAttribute("aria-disabled", "true"); cta.textContent = "Opens soon"; }
-    else { cta.removeAttribute("aria-disabled"); cta.textContent = "Send: " + t.name; }
+    cta.textContent = "Donate " + t.price;
+    if (!CHECKOUT[t.key]) cta.setAttribute("aria-disabled", "true");
+    else cta.removeAttribute("aria-disabled");
   }
 
   function dBuild() {
@@ -231,14 +233,14 @@ document.addEventListener("DOMContentLoaded", () => {
       '<div class="donate-in">' +
       '<div class="donate-heart" aria-hidden="true">💜</div>' +
       '<h2 id="donate-title">Support the project</h2>' +
-      '<p class="donate-blurb">A small team makes CYBERSEC:PROTOCOL. A tip helps it grow, and you get a Supporter badge on your profile.</p>' +
+      '<p class="donate-blurb">A small team makes CYBERSEC:PROTOCOL. A tip helps it grow, and you get a Supporter badge and a supporter avatar on your profile for 30 days.</p>' +
       '<div class="donate-tips" role="radiogroup" aria-label="Choose a tip">' + tipBtns + "</div>" +
       '<div class="donate-custom"><label class="d-lab" for="donate-amount">Or your own amount</label>' +
       '<div class="tip-field"><span class="tip-cur" aria-hidden="true">$</span>' +
-      '<input id="donate-amount" type="number" inputmode="decimal" min="0.99" max="500" step="0.01" placeholder="2.50" aria-describedby="donate-amount-error"></div>' +
+      '<input id="donate-amount" type="number" inputmode="decimal" min="1.00" max="500" step="0.01" placeholder="2.50" aria-describedby="donate-amount-error"></div>' +
       '<p id="donate-amount-error" class="tip-error" role="alert" hidden></p></div>' +
-      '<button type="button" class="btn donate-cta">Opens soon</button>' +
-      '<p class="donate-note">Paid securely on Creem. A tip gives the Supporter badge and nothing else — nobody has to tip to learn.</p>' +
+      '<button type="button" class="btn donate-cta" aria-disabled="true">Donate $2.99</button>' +
+      '<p class="donate-note">Paid securely on Creem. A tip gives the Supporter badge and a supporter avatar for 30 days, and nothing else — nobody has to tip to learn.</p>' +
       "</div></div>";
     document.body.appendChild(wrap);
     dWin = wrap;
@@ -264,7 +266,7 @@ document.addEventListener("DOMContentLoaded", () => {
     wrap.querySelector(".donate-cta").addEventListener("click", () => {
       const cta = wrap.querySelector(".donate-cta");
       if (cta.getAttribute("aria-disabled") === "true") {
-        if (window.cpToast) window.cpToast(dCustom() ? dAmountError(dInput().value) || "The Creem checkout opens soon" : "The Creem checkout opens soon");
+        if (window.cpToast) window.cpToast(dCustom() ? dAmountError(dInput().value) || "Donation checkout is not set up yet." : "Donation checkout is not set up yet.");
         return;
       }
       const url = dCustom() ? CHECKOUT.tip_custom : CHECKOUT[TIPS[dPicked].key];
