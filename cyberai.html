@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What CyberAi does · Cybersec Protocol</title>
-  <meta name="description" content="What the CyberAi assistant does, what it never does, exactly what goes to Google Gemini, the daily limits, and how to switch the cloud off.">
+  <meta name="description" content="What the CyberAi assistant does, what it never does, exactly who writes the answers (Claude, made by Anthropic), what is sent, the daily limit, how to report an answer and how to switch the cloud off.">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/cyberai.html">
@@ -45,28 +45,35 @@
       <li>Explains lessons and answers your questions in the chat.</li>
       <li>Sets the CyberAi exam in each Action House and grades it.</li>
       <li>Summarises stories in Cases and answers your questions about them.</li>
-      <li>Writes the daily news quiz.</li>
+      <li>Writes the daily news quiz and gives feedback on your written answers in the AI tutor lessons.</li>
     </ul>
 
     <h2>What it never does</h2>
     <ul>
-      <li>Sends nothing to the cloud until you allow it. You can turn the cloud off at any time in Settings → CyberAi.</li>
+      <li>Sends nothing to the cloud until you allow it, once. You can turn the cloud off at any time: choose “CyberAi Local” in the chat, or turn off cloud review in the tutor.</li>
       <li>Never reads your messages, contacts, photos or the list of your apps.</li>
       <li>With the cloud off, or once today’s answers are used up, your phone answers by itself and sends nothing.</li>
     </ul>
 
-    <h2>What goes to Google Gemini</h2>
-    <p>Only what the question needs, and only when you use it:</p>
+    <h2>Who writes the answers, and what is sent</h2>
+    <p>The answers are written by <b>Claude Haiku 5.5, an AI model made by Anthropic</b>. The app never holds the AI key: your text goes from the app to <b>our own server</b>, which checks that the request comes from this app and from a signed-in account, and passes it on to Anthropic. Only what the question needs is sent, and only when you use it:</p>
     <ul>
       <li><b>Chat:</b> the question you type, and the lesson’s title when you ask from a lesson.</li>
+      <li><b>The AI tutor:</b> the lesson question, the lesson’s model answer and the answer you wrote (up to 700 characters).</li>
       <li><b>A story:</b> your question, its headline, the site’s short description and a short excerpt; a summary sends the article’s text.</li>
       <li><b>An Action House:</b> the house’s topic and your answers.</li>
       <li><b>The news quiz:</b> the day’s headlines.</li>
     </ul>
-    <p>Google may use this to improve its products. Never type passwords, codes or personal data. See also <a href="/internet.html">When the app uses the internet</a> and the <a href="/privacy.html#leave">privacy policy</a>.</p>
+    <p>Your name, email address and phone identifiers are <b>not</b> sent to Anthropic. Anthropic deletes the text sent through its API from its systems within 30 days; the exceptions are a legal duty, and content its safety systems flag as breaking its usage policy, which it may keep longer (up to 2 years). Our server keeps no copy of what you wrote: it keeps only a daily counter linked to your account for about a day. Never type passwords, codes or personal data. See also <a href="/internet.html">When the app uses the internet</a> and the <a href="/privacy.html#leave">privacy policy</a>.</p>
 
     <h2>Daily limits</h2>
-    <p>Free: 10 cloud AI answers a day. Elite: 60. It is one shared pool for the chat and the questions about stories. A new summary in Cases uses one answer from it; a summary you already opened is free to open again. The Action Houses count apart: on Free, one CyberAi exam per house is free; another try costs coins.</p>
+    <p>Our server allows 10 cloud AI answers a day for each account, shared by the chat, the questions about stories, summaries, the tutor and the house exams. A new day starts at midnight UTC. When they are used up, or the cloud is off, your phone answers by itself and sends nothing.</p>
+
+    <h2>Report a wrong or unsafe answer</h2>
+    <p>The AI can be wrong. Press and hold a message to open its options: <b>Report</b> sends that answer and your reason to our team from inside the app. We keep reports for 90 days. You can also copy the message or read more about AI mistakes there.</p>
+
+    <h2>Who can use it</h2>
+    <p>The app, and so CyberAi, is for people aged 13 and over. Never write personal details in a chat: no full name, address, phone number or passwords.</p>
 
     <h2>Asking well</h2>
     <p>Ask one thing at a time, say what you already know, and name the lesson or the story. Ask for steps or an example if you want them. Leave out anything private.</p>
