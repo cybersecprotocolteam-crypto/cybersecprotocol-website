@@ -60,7 +60,7 @@
     </nav>
     <article class="prose">
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: 17 December 2026</p>
+      <p class="updated">Last updated: 18 December 2026</p>
 <div class="callout">This policy explains exactly what leaves your phone and what stays on it. If anything is unclear, write to <a href="mailto:support@cybersecprotocol.app">support@cybersecprotocol.app</a>.</div>
       <h2 id="summary">1. The short version</h2>
       <ul>
@@ -68,7 +68,7 @@
         <li>Your code, your notes and the results of the phone checks stay on your phone. Your lesson progress stays on your phone too, unless you have a verified account: then your progress (lessons, streak, XP, module quizzes, Action Houses, terminal path) is also kept with the account, so a new phone gets it back.</li>
         <li>Something leaves your phone only when you use a feature that needs it, and this page lists every one of them.</li>
         <li>We do not sell your data, and this website uses no cookies and no analytics.</li>
-        <li>When you use the AI, your text goes through our server to <b>Anthropic</b> (the company that makes Claude), only after you agree. The app is for people aged 13 and over.</li>
+        <li>When you use the AI, your text goes through our server to <b>Anthropic</b> (the company that makes Claude), only after you agree. Ask AI looks only at the stories in your list, and searches the web only if you tap "Search the web?". Your Ask AI chat history stays on your phone. The app is for people aged 13 and over.</li>
         <li>You can delete your account and its data from inside the app (Settings → Delete account and data).</li>
       </ul>
       <h2 id="who">2. Who we are</h2>
@@ -97,20 +97,21 @@
       <table>
         <tr><th>Data</th><th>Why</th></tr>
         <tr><td>Coins, freezes, unlocked themes, purchase codes and their expiry, the Supporter badge level, the weekly vault's random seed</td><td>To keep what you earned and bought when you change phone</td></tr>
-        <tr><td>Invite code and referrals (your account id and a nickname made from it)</td><td>Inviting friends and counting invites. Sending coins to friends is switched off; any gift sent earlier is deleted with the account</td></tr>
+        <tr><td>Invite codes, referrals, gifts and reaction counts: <b>switched off in the current app, nothing is collected or sent for them</b></td><td>Not active. Anything saved by an earlier version is deleted with the account</td></tr>
         <tr><td>Reports of AI answers: the answer you reported (up to 2000 characters), your reason, your account id and the time. <b>Only when you tap Report</b></td><td>Checking wrong or unsafe AI answers. Only our team can read them. Deleted after 90 days</td></tr>
         <tr><td>A daily AI counter (account id, day, how many answers; and for the tutor the short mark you received). Not what you wrote</td><td>Enforcing the daily limit. Deleted automatically after about 1 to 2 days</td></tr>
         <tr><td>Weekly league nickname (a generated nickname by default) and weekly score</td><td>The optional weekly league</td></tr>
-        <tr><td>Reaction counts on news stories, and which reaction you chose</td><td>Showing what the community found useful</td></tr>
         <tr><td>Recovery-phrase fingerprint and account email</td><td>Finding your account when you forget the email</td></tr>
         <tr><td>Your CyberAi chats (your questions and its answers), <b>only if you turn on “Save chats to my account”</b> in Settings. It is off by default</td><td>Reading your chats on any phone you sign in on. Only you can read them. Turning the switch off, or deleting your account, deletes them</td></tr>
       </table>
-      <p>Guests do not use the database, except that reactions and leagues need an account.</p>
+      <p>Guests do not use the database, except that leagues need an account.</p>
       <h2 id="leave">6. Features that send data to other services</h2>
       <p>Only when you use the feature. In plain words, with how to switch each one off: <a href="/internet.html">When the app uses the internet</a>.</p>
       <table>
         <tr><th>Feature</th><th>What is sent</th><th>To whom</th></tr>
-        <tr><td>CyberAi chat, AI tutor, AI summaries, house exams, AI quiz of the day (only after you agree to cloud AI)</td><td>In the chat: your question, and the lesson title when you ask from a lesson. In the tutor: the lesson question, its model answer and your written answer (up to 700 characters). In a story: your question, its headline, the site’s short description and a short excerpt (a summary sends the article text). In a house: its topic and your answers. In the news quiz: the day’s headlines. Your name, email and phone identifiers are not sent.</td><td>Our own server (Google Firebase Functions), which passes the text to <b>Anthropic</b> (Claude Haiku 5.5) to write the answer. The AI key stays on our server. Anthropic deletes API inputs and outputs within 30 days; the exceptions are a legal duty and content its safety systems flag as breaking its usage policy, which it may keep longer (up to 2 years). Never type passwords, codes or personal data.</td></tr>
+        <tr><td>CyberAi chat, AI tutor, AI summaries, house exams, AI quiz of the day (only after you agree to cloud AI)</td><td>In the chat: your question, and the lesson title when you ask from a lesson. In the tutor: the lesson question, its model answer and your written answer (up to 700 characters). An article summary sends the article text. In a house: its topic and your answers. In the news quiz: the day’s headlines. Your name, email and phone identifiers are not sent.</td><td>Our own server (Google Firebase Functions), which passes the text to <b>Anthropic</b> (Claude Haiku 5.5) to write the answer. The AI key stays on our server. Anthropic deletes API inputs and outputs within 30 days; the exceptions are a legal duty and content its safety systems flag as breaking its usage policy, which it may keep longer (up to 2 years). Never type passwords, codes or personal data.</td></tr>
+        <tr><td>Ask AI in Cases (only after you allow the internet for Cases and the cloud AI)</td><td>Your question, the titles, sources and short summaries of up to 40 stories from your list (the newest ones and older ones that match your words, chosen on your phone), and, for a follow-up in the same chat, the last two questions and answers of that chat (each answer cut to 500 characters). Your chats are kept only on your phone (the last 30). Your name, email and account id are not sent.</td><td>Our own server, which passes the text to <b>Anthropic</b> (Claude Haiku 5.5). It uses 1 of your 10 daily answers (a deeper search uses 3).</td></tr>
+        <tr><td>Web search in Ask AI (<b>only when you tap "Search the web?"</b> after an answer found nothing in your list)</td><td>Your question and the answer shown above it (cut to 500 characters). No stories, no other chats and no account details. The answer is labelled "From the web"; the links under it come from the search results, not from the AI, and are copied on a tap and opened only on a long press.</td><td>Our own server, then <b>Anthropic</b> and its web search, which reads public web pages. It uses 3 of your 10 daily answers. Web pages are outside our control.</td></tr>
         <tr><td>News and vulnerability feeds, story pictures</td><td>A normal web request (your IP address, device type)</td><td>Feed publishers, NVD (NIST) and Wikipedia. With Cases internet access and story pictures enabled, the article and image hosts can see your IP address and the requested page or image. This includes YouTube for video previews.</td></tr>
         <tr><td>Live search in the news browser</td><td>The words you search for</td><td>NVD and DuckDuckGo</td></tr>
         <tr><td>Lesson and Cases videos</td><td>Tapping a video opens its link in YouTube or your browser.</td><td>YouTube (Google) receives the video address and your IP address when the link opens.</td></tr>
@@ -143,7 +144,7 @@
       <h2 id="keep">11. How long we keep it</h2>
       <ul>
         <li>Account and database data: until you delete your account.</li>
-        <li>Reports of AI answers: 90 days. Daily AI counters: about 1 to 2 days. Text sent to Anthropic: deleted by Anthropic within 30 days (longer only for a legal duty or a safety flag, up to 2 years).</li>
+        <li>Reports of AI answers (only when you tap Report): 90 days. Daily AI counters: about 1 to 2 days. Ask AI chat history: on your phone only, until you delete it. Text sent to Anthropic: deleted by Anthropic within 30 days (longer only for a legal duty or a safety flag, up to 2 years).</li>
         <li>Licence-key fingerprints: as long as the licence can be used, then deleted.</li>
         <li>Pending purchase claims: at most 30 days.</li>
         <li>Data on your phone: until you delete it, clear the app's storage or uninstall.</li>
