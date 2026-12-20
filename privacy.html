@@ -72,7 +72,7 @@
         <li>You can delete your account and its data from inside the app (Settings → Delete account and data).</li>
       </ul>
       <h2 id="who">2. Who we are</h2>
-      <p>"We" means Cybersec Protocol, an independent app developer based in Algeria, which is responsible for your personal data as described here (the "controller"). Contact: <a href="mailto:support@cybersecprotocol.app">support@cybersecprotocol.app</a>.</p>
+      <p>"We" means Cybersec Protocol, an independent app developer (Ibn Hamza) based in Algeria, which is responsible for your personal data as described here (the "controller"). Contact: <a href="mailto:support@cybersecprotocol.app">support@cybersecprotocol.app</a>.</p>
       <p>This policy covers the Cybersec Protocol Android app (package <code>com.cybersec.protocol</code>), this website (cybersecprotocol.app) and our purchase server.</p>
       <h2 id="phone">3. What stays on your phone</h2>
       <p>The app stores the following on your device. Some progress can also be saved to a verified account, and AI chats can be saved to your account if you turn that option on, as described below.</p>
@@ -90,7 +90,8 @@
         <li>Your email address and a password, which Firebase stores as a salted hash (we never see it), or your Google account's name, email address and profile picture if you sign in with Google.</li>
         <li>Technical data needed to secure sign-in, such as your IP address and device information, processed by Google.</li>
       </ul>
-      <p>Account emails (address confirmation, password reset, account deletion) are sent from our team mailbox through Google Apps Script. They contain only what the email needs.</p>
+      <p>Account emails today: the address-confirmation and password-reset emails are sent by Firebase Authentication (Google), from Google's sending address. They contain only what the email needs (the link and your address). The app has no other mailbox, and we do not send marketing email.</p>
+      <!-- If the welcomeEmail function is ever deployed: say here that it sends the branded welcome email over SMTP from a team mailbox (name its provider here) and keeps the time of the last email per account id in welcomeEmailThrottle (deleted after about 2 days); then name that provider in section 12. -->
       <p><b>Recovery phrase.</b> To find an account when you forget its email, the app can show you 12 words. The words are never stored; our database keeps only a one-way SHA-256 fingerprint of them next to your account's email address.</p>
       <h2 id="cloud">5. What we store in our database</h2>
       <p>When you are signed in, these are kept in <b>Cloud Firestore</b> (Google) so they survive a new phone:</p>
@@ -98,13 +99,12 @@
         <tr><th>Data</th><th>Why</th></tr>
         <tr><td>Coins, freezes, unlocked themes, purchase codes and their expiry, the Supporter badge level, the weekly vault's random seed</td><td>To keep what you earned and bought when you change phone</td></tr>
         <tr><td>Invite codes, referrals, gifts and reaction counts: <b>switched off in the current app, nothing is collected or sent for them</b></td><td>Not active. Anything saved by an earlier version is deleted with the account</td></tr>
-        <tr><td>Reports of AI answers: the answer you reported (up to 2000 characters), your reason, your account id and the time. <b>Only when you tap Report</b></td><td>Checking wrong or unsafe AI answers. Only our team can read them. Deleted after 90 days</td></tr>
+        <tr><td>Reports of AI answers: the answer you reported (up to 2000 characters), your reason, if you add one a short optional note (up to 300 characters), your account id and the time. <b>Only when you tap Report</b></td><td>Checking wrong or unsafe AI answers. Only our team can read them. Deleted after 90 days</td></tr>
         <tr><td>A daily AI counter (account id, day, how many answers; and for the tutor the short mark you received). Not what you wrote</td><td>Enforcing the daily limit. Deleted automatically after about 1 to 2 days</td></tr>
-        <tr><td>Weekly league nickname (a generated nickname by default) and weekly score</td><td>The optional weekly league</td></tr>
         <tr><td>Recovery-phrase fingerprint and account email</td><td>Finding your account when you forget the email</td></tr>
         <tr><td>Your CyberAi chats (your questions and its answers), <b>only if you turn on “Save chats to my account”</b> in Settings. It is off by default</td><td>Reading your chats on any phone you sign in on. Only you can read them. Turning the switch off, or deleting your account, deletes them</td></tr>
       </table>
-      <p>Guests do not use the database, except that leagues need an account.</p>
+      <p>Guests do not use the database. There is no league or public nickname: the app keeps no nickname or score in our database.</p>
       <h2 id="leave">6. Features that send data to other services</h2>
       <p>Only when you use the feature. In plain words, with how to switch each one off: <a href="/internet.html">When the app uses the internet</a>.</p>
       <table>
@@ -151,7 +151,8 @@
         <li>Data held by Google and Creem: under their own retention rules.</li>
       </ul>
       <h2 id="share">12. Who we share it with</h2>
-      <p>Only the service providers named above, each for its own task: Google (Firebase Authentication, Cloud Firestore, Cloud Functions, App Check, Crashlytics if you turn it on, Apps Script for account emails, YouTube), Anthropic (the AI model, through our server), Cloudflare (purchase server), Creem (payments), GitHub (website hosting). We do not sell or rent personal data, and we share it with authorities only when the law requires it.</p>
+      <p>Accounts, saved progress, abuse protection and crash reports (only if you turn them on) run on Google Firebase. That means this data is processed by Google, including on servers outside your country (such as the United States). AI text is also processed by Anthropic (see below). We collect as little as we can: the app works as a guest, and you can delete your account and data in Settings.</p>
+      <p>Only the service providers named above, each for its own task: Google (Firebase Authentication, Cloud Firestore, Cloud Functions, App Check, Crashlytics if you turn it on, YouTube), Anthropic (the AI model, through our server), Cloudflare (purchase server), Creem (payments), GitHub (website hosting). We do not sell or rent personal data, and we share it with authorities only when the law requires it.</p>
       <p>These providers may process data outside your country, including in the United States and the European Union, under their own safeguards such as standard contractual clauses.</p>
       <h2 id="rights">13. Your rights</h2>
       <p>Depending on where you live, including under the EU General Data Protection Regulation and the data-protection law of your country, you can ask to:</p>
