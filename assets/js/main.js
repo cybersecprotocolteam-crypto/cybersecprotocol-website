@@ -22,9 +22,9 @@ const RELEASE = {
 // Checkout links, filled in once the Creem products exist. Empty = "soon".
 const CHECKOUT = {
   elite_month: "https://www.creem.io/payment/prod_2ltWkw9drV6QJ8aTucQejg", elite_year: "https://www.creem.io/product/prod_2PvwZUkjwpyeikSmcmJgbd",
-  vault_small: "https://www.creem.io/product/prod_51zUdzu3JQtsJgFrAkIRlE", vault_big: "https://www.creem.io/product/prod_5GkarqbBuUJRK4HkRBZiSV", vault_mega: "https://www.creem.io/product/prod_4PZR87KNCQVbeNFiILWe7e",
+  vault_small: "https://www.creem.io/product/prod_51zUdzu3JQtsJgFrAkIRlE",
   // Support the project (a small thank-you with the Supporter badge): the first thing to open.
-  tip_1: "https://www.creem.io/product/prod_5tXiiL1Dd3eh188nxpbzq", tip_2: "https://www.creem.io/product/prod_63TOp3UsTMDNRDKVB60CIs", tip_3: "https://www.creem.io/product/prod_LIf0tCh7LBvyWlB8fBPSY",
+  tip_1: "https://www.creem.io/product/prod_5tXiiL1Dd3eh188nxpbzq", tip_2: "https://www.creem.io/product/prod_63TOp3UsTMDNRDKVB60CIs",
   // Pay-what-you-want: the Creem product's minimum must also be 1.00 (the website checks it first).
   tip_custom: "https://www.creem.io/product/prod_6DdFWFuqo1UZqKPSfaBvCl",
 };
