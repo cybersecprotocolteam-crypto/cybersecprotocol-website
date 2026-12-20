@@ -256,59 +256,25 @@
 <section class="band">
   <div class="wrap">
     <div class="section-head center">
-      <h2>Coin Vaults</h2>
+      <h2>Coins</h2>
       <p class="muted">Unlock lessons and features. No random rewards, just what you see.</p>
     </div>
     <div class="step-boxes" id="coinVaults">
       <div class="step-card active" data-vault="small">
         <div class="step-top-bar"></div>
         <div class="step-header">
-          <span class="step-badge">40</span>
+          <span class="step-badge">50</span>
           <span class="step-status">Popular</span>
         </div>
-        <h3 class="step-title">Small Vault</h3>
+        <h3 class="step-title">Coin Vault</h3>
         <p class="step-desc">Perfect for trying out premium features and unlocking a few lessons.</p>
         <div class="step-price">$1.99</div>
         <div class="step-extra">
           <div class="step-extra-inner">
-            <span>✓ 40 coins · Unlock 5+ lessons</span>
+            <span>✓ 50 coins</span>
           </div>
         </div>
-        <a class="btn btn-primary vault-buy" data-offer="vault_small" href="https://www.creem.io/product/prod_51zUdzu3JQtsJgFrAkIRlE">Get 40 Coins · $1.99</a>
-      </div>
-
-      <div class="step-card active" data-vault="big">
-        <div class="step-top-bar"></div>
-        <div class="step-header">
-          <span class="step-badge">120</span>
-          <span class="step-status">Best Value</span>
-        </div>
-        <h3 class="step-title">Big Vault</h3>
-        <p class="step-desc">Most popular choice. Unlock multiple houses and premium content.</p>
-        <div class="step-price">$4.99</div>
-        <div class="step-extra">
-          <div class="step-extra-inner">
-            <span>✓ 120 coins · +20% bonus value</span>
-          </div>
-        </div>
-        <a class="btn btn-primary vault-buy" data-offer="vault_big" href="https://www.creem.io/product/prod_5GkarqbBuUJRK4HkRBZiSV">Get 120 Coins · $4.99</a>
-      </div>
-
-      <div class="step-card active" data-vault="mega">
-        <div class="step-top-bar"></div>
-        <div class="step-header">
-          <span class="step-badge">300</span>
-          <span class="step-status">Maximum</span>
-        </div>
-        <h3 class="step-title">Mega Vault</h3>
-        <p class="step-desc">More coins for learning activities and unlocking houses.</p>
-        <div class="step-price">$9.99</div>
-        <div class="step-extra">
-          <div class="step-extra-inner">
-            <span>✓ 300 coins · +49% bonus value</span>
-          </div>
-        </div>
-        <a class="btn btn-primary vault-buy" data-offer="vault_mega" href="https://www.creem.io/product/prod_4PZR87KNCQVbeNFiILWe7e">Get 300 Coins · $9.99</a>
+        <a class="btn btn-primary vault-buy" data-offer="vault_small" href="https://www.creem.io/product/prod_51zUdzu3JQtsJgFrAkIRlE">Get 50 Coins · $1.99</a>
       </div>
     </div>
 
@@ -321,7 +287,8 @@
         --text-main: var(--text);
         --text-muted: var(--text-muted);
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: minmax(0, 360px);
+        justify-content: center;
         gap: 20px;
         max-width: 1000px;
         margin: 36px auto 0;
