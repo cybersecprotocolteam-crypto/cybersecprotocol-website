@@ -29,7 +29,37 @@ const CHECKOUT = {
   tip_custom: "https://www.creem.io/product/prod_6DdFWFuqo1UZqKPSfaBvCl",
 };
 
+// Opened from the Google Play app (its links carry ?app=play): this visit shows no purchase and no APK download.
+// The flag is kept for the visit in sessionStorage (this tab only, never sent anywhere), so it survives moving
+// between pages. Every link to the pricing or download page, every checkout or support button and the APK buttons
+// are hidden, and the pricing and download pages themselves send the visitor to the home page.
+const FROM_PLAY = (() => {
+  let asked = false;
+  try { asked = new URLSearchParams(location.search).get("app") === "play"; } catch (e) { /* very old browser */ }
+  try {
+    if (asked) sessionStorage.setItem("cp-app", "play");
+    return asked || sessionStorage.getItem("cp-app") === "play";
+  } catch (e) { return asked; } // storage blocked: this page only
+})();
+if (FROM_PLAY && /^\/(pricing|download)(\.html)?\/?$/i.test(location.pathname)) location.replace("/?app=play");
+
+function hideStoreLinks() {
+  if (!FROM_PLAY) return;
+  document.documentElement.classList.add("from-play");
+  const sel = 'a[href*="pricing"], a[href*="download"], a[href*="creem.io"], [data-download="apk"], [data-offer], [data-plan], [data-support]';
+  document.querySelectorAll(sel).forEach((el) => {
+    // A footer item holds only its link: hide the whole item, so no empty bullet is left.
+    const li = el.closest("li");
+    const target = li && li.querySelectorAll("a").length === 1 ? li : el;
+    target.style.display = "none";
+    el.setAttribute("tabindex", "-1");
+    el.setAttribute("aria-hidden", "true");
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  hideStoreLinks();
+
   // Mobile menu.
   const btn = document.querySelector(".menu-btn");
   const links = document.querySelector(".nav-links");
