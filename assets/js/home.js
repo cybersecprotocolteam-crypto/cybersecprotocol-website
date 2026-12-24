@@ -223,59 +223,6 @@
     $("#enc-flip").addEventListener("click", function () { if (!packed) { toast("Encrypt something first"); return; } var i = 60 + Math.floor(Math.random() * 10); packed = packed.slice(0, i) + (packed[i] === "0" ? "1" : "0") + packed.slice(i + 1); $("#enc-ct").textContent = packed; toast("One character of the ciphertext changed. Now try Decrypt."); });
   }
 
-  // ── the Cyber Trail map ──
-  var HOUSES = [
-    ["lock", "Lock Screen House", "Your phone's front door", "🔒", "#2E8B7A", 0, 3], ["updates", "Update Tower", "Patches close the holes", "🔄", "#3D6FD8", 0, 3],
-    ["passwords", "Password Forge", "Long, unique, remembered for you", "🔑", "#E08A1E", 0, 3], ["accounts", "Account Fortress", "Two locks on every door", "🛡️", "#6A4FD0", 0, 3],
-    ["phishing", "Phishing Pier", "Don't take the bait", "🎣", "#1E7FB8", 0, 3], ["browser", "Browser Bay", "Surf without sinking", "🌐", "#3C9B47", 0, 3],
-    ["apps", "App Market", "Download without regret", "📲", "#D9548C", 0, 3], ["permissions", "Permission Plaza", "Only the keys each app needs", "🧩", "#B8860B", 0, 3],
-    ["malware", "Malware Lab", "Find it, stop it, clean it", "🦠", "#5E9C23", 0, 3], ["spyware", "Spy Shield House", "Nobody reads over your shoulder", "🔍", "#5E35B1", 0, 3],
-    ["wifi", "Wi-Fi Harbor", "Safe networks, safe signals", "📶", "#00838F", 0, 3], ["vpn", "VPN Tunnel", "A private road, not an invisibility cloak", "🚇", "#546E7A", 0, 3],
-    ["shopping", "Safe Shopping Mall", "Buy smart, pay safe", "🛒", "#EF6C00", 0, 3], ["identity", "Identity Hideout", "Share less, show less", "🎭", "#AD1457", 0, 3],
-    ["messages", "Message Castle", "Real voices, real friends", "💬", "#1565C0", 0, 3], ["backup", "Backup Vault", "Lose the phone, keep your life", "💾", "#2E7D32", 0, 3]
-  ];
-  var tm = $("#trail-svg");
-  if (tm) {
-    var NS = "http://www.w3.org/2000/svg", X = [110, 290, 470, 650], Y = [90, 250, 410, 570], pts = [];
-    // A serpentine road: four rows of four houses, the road turning at the ends (like a snake), so the names never collide.
-    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) pts.push([X[r % 2 ? 3 - c : c], Y[r]]);
-    var path = "M" + X[0] + "," + Y[0] + " H" + X[3] +
-      " C" + (X[3] + 70) + "," + Y[0] + " " + (X[3] + 70) + "," + Y[1] + " " + X[3] + "," + Y[1] + " H" + X[0] +
-      " C" + (X[0] - 70) + "," + Y[1] + " " + (X[0] - 70) + "," + Y[2] + " " + X[0] + "," + Y[2] + " H" + X[3] +
-      " C" + (X[3] + 70) + "," + Y[2] + " " + (X[3] + 70) + "," + Y[3] + " " + X[3] + "," + Y[3] + " H" + X[0];
-    function sv(tag, attrs, txt) { var e = doc.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; return e; }
-    tm.appendChild(sv("path", { d: path, "class": "road" })); tm.appendChild(sv("path", { d: path, "class": "road-dash" }));
-    var card = $("#h-card"), sel = null;
-    function showHouse(i, g) {
-      var h = HOUSES[i]; if (sel) sel.classList.remove("sel"); sel = g; g.classList.add("sel");
-      card.innerHTML = '<div class="big">' + h[3] + '</div><span class="hbadge free">FREE · HOUSE ' + (i + 1) + '</span><h3>' + esc(h[1]) + '</h3><p class="muted" style="margin:6px 0 14px">' + esc(h[2]) + '</p><div class="kv"><div><b>' + h[6] + '</b><span>real steps for your own phone</span></div><div><b>Tasks + exam</b><span>small games, an exam and a coach</span></div></div><p class="muted" style="font-size:13px;margin:14px 0 0">' + "Free for everyone." + '</p>';
-    }
-    HOUSES.forEach(function (h, i) {
-      var g = sv("g", { "class": "h", tabindex: "0", role: "button", "aria-label": (i + 1) + ". " + h[1] + ", free", style: "--c:" + h[4] });
-      var x = pts[i][0], y = pts[i][1];
-      g.appendChild(sv("rect", { "class": "body", x: x - 28, y: y - 24, width: 56, height: 48, rx: 14 }));
-      g.appendChild(sv("text", { "class": "em", x: x, y: y + 7 }, h[3]));
-      g.appendChild(sv("text", { x: x, y: y + 44 }, (i + 1) + ". " + h[1].replace(" House", "").replace("Safe ", "")));
-      g.addEventListener("click", function () { showHouse(i, g); });
-      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showHouse(i, g); } });
-      tm.appendChild(g);
-      if (i === 0) showHouse(0, g);
-    });
-    // the walking dot
-    var dot = sv("circle", { r: 7, fill: "var(--accent)", stroke: "#fff", "stroke-width": 2 }); tm.appendChild(dot);
-    var p0 = tm.querySelector(".road"), len = p0.getTotalLength();
-    if (!reduce) {
-      // The dot walks only while the map is on screen (a loop that never stops keeps a phone busy), about 30 frames a second.
-      var t0 = performance.now(), seen = true, last = 0;
-      (function walk(t) {
-        if (seen && t - last > 32) { last = t; var f = ((t - t0) / 14000) % 1, p = p0.getPointAtLength(f * len); dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y); }
-        requestAnimationFrame(walk);
-      })(t0);
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }).observe(tm);
-    }
-    else { var p = p0.getPointAtLength(0); dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y); }
-  }
-
   // ── the timeline fills as you scroll ──
   var tl = $(".timeline");
   if (tl) {

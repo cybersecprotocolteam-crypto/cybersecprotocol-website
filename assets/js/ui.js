@@ -203,6 +203,28 @@
   var k = el("button", "k-btn", '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg><span>Search</span><kbd>Ctrl K</kbd>');
   k.type = "button"; k.setAttribute("aria-label", "Search the site (Ctrl or Command K)"); k.addEventListener("click", open);
   var tb = $(".theme-btn"); if (tb && tb.parentNode) tb.parentNode.insertBefore(k, tb);
+
+  // ── phones: Download beside the menu button, and the theme and the search by name inside the menu (ui.css shows them) ──
+  var menuBtn = $(".menu-btn"), nav = $(".nav-links");
+  if (menuBtn && nav) {
+    // Never for a visit from the Google Play app: that visit offers no APK (see main.js).
+    if (!root.classList.contains("from-play")) {
+      var dl = el("a", "btn btn-primary nav-dl", "Download"); dl.href = "/download.html";
+      menuBtn.parentNode.insertBefore(dl, menuBtn);
+    }
+    var closeMenu = function () { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); };
+    var find = el("button", "nav-act", "Search the site"); find.type = "button";
+    find.addEventListener("click", function () { closeMenu(); open(); });
+    nav.appendChild(find);
+    if (tb) {
+      var themeAct = el("button", "nav-act"); themeAct.type = "button";
+      var nameTheme = function () { themeAct.textContent = root.getAttribute("data-theme") === "light" ? "Switch to the dark theme" : "Switch to the light theme"; };
+      nameTheme();
+      new MutationObserver(nameTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+      themeAct.addEventListener("click", function () { tb.click(); });
+      nav.appendChild(themeAct);
+    }
+  }
   if (/Mac|iPhone|iPad/.test(navigator.platform)) { var kb = $("kbd", k); if (kb) kb.textContent = "⌘ K"; }
 
   // ── the shortcuts sheet ──
