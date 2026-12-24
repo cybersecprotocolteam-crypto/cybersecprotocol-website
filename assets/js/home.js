@@ -225,14 +225,14 @@
 
   // ── the Cyber Trail map ──
   var HOUSES = [
-    ["lock", "Lock Screen House", "Your phone's front door", "🔒", "#2E8B7A", 0, 7], ["updates", "Update Tower", "Patches close the holes", "🔄", "#3D6FD8", 0, 6],
-    ["passwords", "Password Forge", "Long, unique, remembered for you", "🔑", "#E08A1E", 0, 7], ["accounts", "Account Fortress", "Two locks on every door", "🛡️", "#6A4FD0", 0, 7],
-    ["phishing", "Phishing Pier", "Don't take the bait", "🎣", "#1E7FB8", 0, 6], ["browser", "Browser Bay", "Surf without sinking", "🌐", "#3C9B47", 0, 8],
-    ["apps", "App Market", "Download without regret", "📲", "#D9548C", 0, 7], ["permissions", "Permission Plaza", "Only the keys each app needs", "🧩", "#B8860B", 0, 6],
-    ["malware", "Malware Lab", "Find it, stop it, clean it", "🦠", "#5E9C23", 1, 6], ["spyware", "Spy Shield House", "Nobody reads over your shoulder", "🔍", "#5E35B1", 1, 7],
-    ["wifi", "Wi-Fi Harbor", "Safe networks, safe signals", "📶", "#00838F", 1, 6], ["vpn", "VPN Tunnel", "A private road, not an invisibility cloak", "🚇", "#546E7A", 1, 7],
-    ["shopping", "Safe Shopping Mall", "Buy smart, pay safe", "🛒", "#EF6C00", 1, 6], ["identity", "Identity Hideout", "Share less, show less", "🎭", "#AD1457", 1, 6],
-    ["messages", "Message Castle", "Real voices, real friends", "💬", "#1565C0", 1, 6], ["backup", "Backup Vault", "Lose the phone, keep your life", "💾", "#2E7D32", 1, 6]
+    ["lock", "Lock Screen House", "Your phone's front door", "🔒", "#2E8B7A", 0, 3], ["updates", "Update Tower", "Patches close the holes", "🔄", "#3D6FD8", 0, 3],
+    ["passwords", "Password Forge", "Long, unique, remembered for you", "🔑", "#E08A1E", 0, 3], ["accounts", "Account Fortress", "Two locks on every door", "🛡️", "#6A4FD0", 0, 3],
+    ["phishing", "Phishing Pier", "Don't take the bait", "🎣", "#1E7FB8", 0, 3], ["browser", "Browser Bay", "Surf without sinking", "🌐", "#3C9B47", 0, 3],
+    ["apps", "App Market", "Download without regret", "📲", "#D9548C", 0, 3], ["permissions", "Permission Plaza", "Only the keys each app needs", "🧩", "#B8860B", 0, 3],
+    ["malware", "Malware Lab", "Find it, stop it, clean it", "🦠", "#5E9C23", 0, 3], ["spyware", "Spy Shield House", "Nobody reads over your shoulder", "🔍", "#5E35B1", 0, 3],
+    ["wifi", "Wi-Fi Harbor", "Safe networks, safe signals", "📶", "#00838F", 0, 3], ["vpn", "VPN Tunnel", "A private road, not an invisibility cloak", "🚇", "#546E7A", 0, 3],
+    ["shopping", "Safe Shopping Mall", "Buy smart, pay safe", "🛒", "#EF6C00", 0, 3], ["identity", "Identity Hideout", "Share less, show less", "🎭", "#AD1457", 0, 3],
+    ["messages", "Message Castle", "Real voices, real friends", "💬", "#1565C0", 0, 3], ["backup", "Backup Vault", "Lose the phone, keep your life", "💾", "#2E7D32", 0, 3]
   ];
   var tm = $("#trail-svg");
   if (tm) {
@@ -248,10 +248,10 @@
     var card = $("#h-card"), sel = null;
     function showHouse(i, g) {
       var h = HOUSES[i]; if (sel) sel.classList.remove("sel"); sel = g; g.classList.add("sel");
-      card.innerHTML = '<div class="big">' + h[3] + '</div><span class="hbadge ' + (h[5] ? "elite" : "free") + '">' + (h[5] ? "ELITE" : "FREE") + ' · HOUSE ' + (i + 1) + '</span><h3>' + esc(h[1]) + '</h3><p class="muted" style="margin:6px 0 14px">' + esc(h[2]) + '</p><div class="kv"><div><b>' + h[6] + '</b><span>real steps for your own phone</span></div><div><b>Tasks + exam</b><span>small games, an exam and a coach</span></div></div><p class="muted" style="font-size:13px;margin:14px 0 0">' + (h[5] ? "The first task of every Elite house is free to try." : "Free for everyone.") + '</p>';
+      card.innerHTML = '<div class="big">' + h[3] + '</div><span class="hbadge free">FREE · HOUSE ' + (i + 1) + '</span><h3>' + esc(h[1]) + '</h3><p class="muted" style="margin:6px 0 14px">' + esc(h[2]) + '</p><div class="kv"><div><b>' + h[6] + '</b><span>real steps for your own phone</span></div><div><b>Tasks + exam</b><span>small games, an exam and a coach</span></div></div><p class="muted" style="font-size:13px;margin:14px 0 0">' + "Free for everyone." + '</p>';
     }
     HOUSES.forEach(function (h, i) {
-      var g = sv("g", { "class": "h" + (h[5] ? " pro" : ""), tabindex: "0", role: "button", "aria-label": (i + 1) + ". " + h[1] + (h[5] ? ", Elite" : ", free"), style: "--c:" + h[4] });
+      var g = sv("g", { "class": "h", tabindex: "0", role: "button", "aria-label": (i + 1) + ". " + h[1] + ", free", style: "--c:" + h[4] });
       var x = pts[i][0], y = pts[i][1];
       g.appendChild(sv("rect", { "class": "body", x: x - 28, y: y - 24, width: 56, height: 48, rx: 14 }));
       g.appendChild(sv("text", { "class": "em", x: x, y: y + 7 }, h[3]));
@@ -320,7 +320,7 @@
   var sw = $$("[data-bill]");
   if (sw.length) {
     var pr = $("#price-n"), per = $("#price-per"), save = $("#price-save");
-    sw.forEach(function (b) { b.addEventListener("click", function () { var y = b.getAttribute("data-bill") === "year"; sw.forEach(function (n) { n.setAttribute("aria-pressed", String(n === b)); }); pr.textContent = y ? "$40" : "$5"; per.textContent = y ? "/ year" : "/ month"; save.textContent = y ? "That is $3.33 a month: $20 less than twelve months." : "Cancel any time; you keep access until the period ends."; }); });
+    sw.forEach(function (b) { b.addEventListener("click", function () { var y = b.getAttribute("data-bill") === "year"; sw.forEach(function (n) { n.setAttribute("aria-pressed", String(n === b)); }); pr.textContent = y ? "$50" : "$5"; per.textContent = y ? "/ year" : "/ month"; save.textContent = y ? "That is $4.17 a month: $10 less than twelve months." : "Cancel any time; you keep access until the period ends."; }); });
   }
 
   // ── the bar on small screens, once the hero has scrolled away ──

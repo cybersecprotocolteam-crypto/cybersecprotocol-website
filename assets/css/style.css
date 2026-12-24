@@ -329,6 +329,7 @@ code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, mono
 .donate-in h2 { font-size: clamp(24px, 5vw, 30px); margin: 0 0 8px; color: #fff; }
 .donate-blurb { color: rgba(255, 255, 255, .78); font-size: 15px; line-height: 1.5; margin: 0 auto; max-width: 360px; }
 .donate-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 16px; transition: opacity .2s ease; }
+.donate-tips.is-custom { opacity: .5; }
 .d-tip {
   border-radius: 18px; padding: 14px 6px 12px; cursor: pointer; color: #fff;
   background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16);
@@ -339,21 +340,11 @@ code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, mono
 @supports (box-shadow: 0 0 0 1px color-mix(in srgb, red 50%, blue)) {
   .d-tip.picked { box-shadow: 0 0 0 1px var(--c), 0 10px 26px color-mix(in srgb, var(--c) 40%, transparent); }
 }
-.d-tip .d-em { display: block; line-height: 0; }
-.d-tip .d-em img { width: 48px; height: 48px; display: block; margin: 0 auto; transition: transform .2s ease; }
-.d-tip.picked .d-em img { transform: scale(1.12); animation: don-bounce .55s cubic-bezier(.2, .9, .3, 1.4); }
-.d-tip:focus-visible { outline: 2px solid #22e3ff; outline-offset: 2px; }
+.d-tip .d-em { display: block; font-size: 34px; line-height: 1.1; transition: font-size .2s ease; }
+.d-tip.picked .d-em { font-size: 42px; animation: don-bounce .55s cubic-bezier(.2, .9, .3, 1.4); }
 .d-tip .d-nm { display: block; font-weight: 800; font-size: 13px; margin-top: 7px; }
 .d-tip .d-pr { display: block; font-weight: 900; font-size: 15px; color: var(--c); margin-top: 4px; }
-/* The amount box: closed until the heart is chosen. A slow, smooth reveal: height and fade ease out, the slide has a
-   soft spring at its end. With reduced motion it simply appears. */
-.donate-custom {
-  text-align: left; display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-10px); visibility: hidden;
-  transition: grid-template-rows .42s cubic-bezier(.22, 1, .36, 1), opacity .36s ease-out, transform .46s cubic-bezier(.34, 1.45, .5, 1), visibility 0s linear .42s;
-}
-.donate-custom.open { grid-template-rows: 1fr; opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
-.donate-custom > .dc-inner { overflow: hidden; min-height: 0; padding: 0 3px; }
-.donate-custom.open > .dc-inner { padding: 2px 3px 14px; }
+.donate-custom { text-align: left; }
 .d-lab { display: block; font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, .75); margin: 0 0 8px; }
 .donate-custom .tip-field input { background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .22); color: #fff; }
 .donate-custom .tip-field input::placeholder { color: rgba(255, 255, 255, .45); }
@@ -382,6 +373,11 @@ code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, mono
   100% { transform: translateY(-960px) translateX(-12px) rotate(-8deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .donate-mask, .donate-panel, .donate-heart, .d-tip.picked .d-em img, .donate-hearts span { animation: none !important; }
-  .donate-custom, .donate-custom.open { transition: none !important; }
+  .donate-mask, .donate-panel, .donate-heart, .d-tip.picked .d-em, .donate-hearts span { animation: none !important; }
 }
+
+/* A visit from the Google Play app (main.js, FROM_PLAY): no price, no purchase, no APK, from the first paint. */
+html.from-play [data-store], html.from-play a[href*="pricing"], html.from-play a[href*="download"], html.from-play a[href*="creem.io"],
+html.from-play [data-download="apk"], html.from-play [data-offer], html.from-play [data-plan], html.from-play [data-support] { display: none !important; }
+html.from-play li:has(> a[href*="pricing"]:only-child), html.from-play li:has(> a[href*="download"]:only-child) { display: none; }
+html.from-play [data-play-only][hidden] { display: inline !important; }

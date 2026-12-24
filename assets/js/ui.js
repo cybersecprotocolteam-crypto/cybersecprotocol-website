@@ -152,6 +152,8 @@
     ["ℹ️", "About", "Who makes it", "/about.html", "team"],
     ["🗑️", "Delete your account", "Remove your data", "/delete-account.html", "erase"]
   ];
+  // Opened from the Google Play app (see main.js): no way to the pricing or the download page from here.
+  if (root.classList.contains("from-play")) PAGES = PAGES.filter(function (p) { return !/^\/(pricing|download)/.test(p[3]); });
   var ACTIONS = [
     ["🌗", "Switch theme", "Dark or light", function () { var b = $(".theme-btn"); if (b) b.click(); }],
     ["🎨", "Accent: teal", "Colour of highlights", function () { setAccent(""); }],
@@ -172,7 +174,7 @@
     function group(t) { plist.appendChild(el("li", "pal-group", t)); }
     var pg = PAGES.filter(function (p) { return !q || (p[1] + " " + p[2] + " " + p[4]).toLowerCase().indexOf(q) > -1; });
     var ac = ACTIONS.filter(function (a) { return !q || (a[1] + " " + a[2]).toLowerCase().indexOf(q) > -1; });
-    if (pg.length) group("Pages"); pg.forEach(function (p) { shown.push({ ic: p[0], t: p[1], s: p[2], go: function () { location.href = p[3]; } }); });
+    if (pg.length) group("Pages"); pg.forEach(function (p) { shown.push({ ic: p[0], t: p[1], s: p[2], go: function () { location.href = window.cpPlayUrl ? window.cpPlayUrl(p[3]) : p[3]; } }); });
     if (ac.length) group("Actions"); ac.forEach(function (a) { shown.push({ ic: a[0], t: a[1], s: a[2], go: a[3] }); });
     if (!shown.length) { plist.appendChild(el("li", "pal-group", "Nothing found")); }
     // rebuild the list in order with the groups
