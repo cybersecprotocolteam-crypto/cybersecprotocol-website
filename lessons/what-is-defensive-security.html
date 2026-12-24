@@ -7,6 +7,7 @@
   <meta name="description" content="Defensive security — often called ‘blue team’ work — is the practice of protecting systems continuously: hardening them before an attack, watching them...">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/lessons/what-is-defensive-security.html">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
