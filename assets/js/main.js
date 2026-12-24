@@ -218,10 +218,12 @@ document.addEventListener("DOMContentLoaded", () => {
   //    Opened by anything with [data-support] (the pricing page's button and every
   //    footer's link). It carries the app's three tips and the custom amount, and
   //    opens Creem's checkout when the matching link exists.
+  // Three cards: two fixed tips and "your amount" (the heart), whose number box opens only when the heart is chosen.
+  // (The $4.99 Hero tip is no longer offered here; its Creem product stays untouched.)
   const TIPS = [
-    { key: "tip_1", emoji: "☕", name: "Thanks", price: "$1.00", color: "#FFB86B" },
-    { key: "tip_2", emoji: "🍕", name: "Big thanks", price: "$2.99", color: "#FF7AC6" },
-    { key: "tip_3", emoji: "🦸", name: "Hero", price: "$4.99", color: "#8B5CF6" },
+    { key: "tip_1", img: "/assets/img/tips/coffee.png", name: "Thanks", price: "$1.00", color: "#FFB86B" },
+    { key: "tip_2", img: "/assets/img/tips/pizza.png", name: "Big thanks", price: "$2.99", color: "#FF7AC6" },
+    { key: "tip_custom", img: "/assets/img/tips/heart.png", name: "Your amount", price: "from $1.00", color: "#FF4D6D", custom: true },
   ];
   const dAmountError = (raw) => {
     const v = String(raw == null ? "" : raw).trim().replace(",", ".").replace(/^\$/, "");
@@ -232,40 +234,61 @@ document.addEventListener("DOMContentLoaded", () => {
     if (n > 500) return "That looks too large. For anything above $500, please write to support@cybersecprotocol.app.";
     return "";
   };
-  let dWin = null, dLast = null, dPicked = 1; // the app opens on the middle tip too
+  let dWin = null, dLast = null, dPicked = 1; // opens on the middle tip, like the app
   const dInput = () => document.getElementById("donate-amount");
-  const dCustom = () => { const i = dInput(); return !!i && i.value.trim() !== ""; };
+  const dCustom = () => !!TIPS[dPicked].custom;   // the amount box is in use only when the heart is chosen
 
   function dRefresh() {
     if (!dWin) return;
     const cta = dWin.querySelector(".donate-cta");
     const input = dInput();
     const err = document.getElementById("donate-amount-error");
-    const tips = dWin.querySelector(".donate-tips");
-    if (tips) tips.classList.toggle("is-custom", dCustom());
+    const t = TIPS[dPicked];
+    cta.style.setProperty("--dc", t.color);
+    cta.textContent = "Donate";   // never a price in the button
     if (dCustom()) {
-      const msg = dAmountError(input.value);
-      if (err) { err.textContent = msg; err.hidden = !msg; }
-      if (msg) {
-        input.setAttribute("aria-invalid", "true");
-        cta.setAttribute("aria-disabled", "true");
-        cta.textContent = "Check the amount";
-        return;
-      }
-      input.removeAttribute("aria-invalid");
-      const n = Number(input.value.trim().replace(",", ".").replace(/^\$/, ""));
-      cta.textContent = "Donate $" + n.toFixed(2);
-      if (!CHECKOUT.tip_custom) cta.setAttribute("aria-disabled", "true");
+      const raw = input ? input.value : "";
+      const msg = dAmountError(raw);
+      const typed = raw.trim() !== "";
+      // The message shows once something was typed (an empty box only keeps the button waiting).
+      if (err) { err.textContent = typed ? msg : ""; err.hidden = !(typed && msg); }
+      if (input) { if (typed && msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid"); }
+      if (msg || !CHECKOUT.tip_custom) cta.setAttribute("aria-disabled", "true");
       else cta.removeAttribute("aria-disabled");
       return;
     }
     if (err) err.hidden = true;
     if (input) input.removeAttribute("aria-invalid");
-    const t = TIPS[dPicked];
-    cta.style.setProperty("--dc", t.color);
-    cta.textContent = "Donate " + t.price;
     if (!CHECKOUT[t.key]) cta.setAttribute("aria-disabled", "true");
     else cta.removeAttribute("aria-disabled");
+  }
+
+  // Slow, smooth reveal of the amount box (CSS does the motion; prefers-reduced-motion makes it instant there).
+  function dShowAmount(on, focusIt) {
+    const box = dWin.querySelector(".donate-custom");
+    box.classList.toggle("open", on);
+    box.setAttribute("aria-hidden", String(!on));
+    const heart = dWin.querySelector(".d-tip[data-custom]");
+    if (heart) heart.setAttribute("aria-expanded", String(on));
+    const input = dInput();
+    if (input) input.tabIndex = on ? 0 : -1;
+    if (on && focusIt && input) setTimeout(() => input.focus({ preventScroll: true }), 120);
+  }
+
+  function dPick(wrap, i, focusIt) {
+    dPicked = i;
+    const cards = wrap.querySelectorAll(".d-tip");
+    cards.forEach((x, j) => {
+      x.classList.toggle("picked", j === dPicked);
+      x.setAttribute("aria-checked", String(j === dPicked));
+      x.tabIndex = j === dPicked ? 0 : -1;
+    });
+    const b = cards[i];
+    const em = b.querySelector(".d-em");
+    if (em) { em.style.animation = "none"; void em.offsetWidth; em.style.animation = ""; } // bounce again
+    dShowAmount(dCustom(), focusIt);
+    if (!dCustom()) { const input = dInput(); if (input) input.value = ""; } // leaving the heart clears a typed amount
+    dRefresh();
   }
 
   function dBuild() {
@@ -277,8 +300,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return '<span style="left:' + left.toFixed(1) + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:-' + delay + 's"></span>';
     }).join("");
     const tipBtns = TIPS.map((t, i) =>
-      '<button type="button" class="d-tip' + (i === dPicked ? " picked" : "") + '" role="radio" aria-checked="' + (i === dPicked) + '" style="--c:' + t.color + '">' +
-      '<span class="d-em" aria-hidden="true">' + t.emoji + '</span><span class="d-nm">' + t.name + '</span><span class="d-pr">' + t.price + "</span></button>"
+      '<button type="button" class="d-tip' + (i === dPicked ? " picked" : "") + '" role="radio" aria-checked="' + (i === dPicked) + '" tabindex="' + (i === dPicked ? 0 : -1) + '" style="--c:' + t.color + '"' +
+      (t.custom ? ' data-custom aria-expanded="false" aria-controls="donate-custom"' : "") + ">" +
+      '<span class="d-em" aria-hidden="true"><img src="' + t.img + '" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="d-nm">' + t.name + '</span><span class="d-pr">' + t.price + "</span></button>"
     ).join("");
     const wrap = document.createElement("div");
     wrap.className = "donate-win";
@@ -293,11 +317,11 @@ document.addEventListener("DOMContentLoaded", () => {
       '<h2 id="donate-title">Support the project</h2>' +
       '<p class="donate-blurb">A small team makes CYBERSEC:PROTOCOL. A tip helps it grow, and you get a Supporter badge and a supporter avatar on your profile for 30 days.</p>' +
       '<div class="donate-tips" role="radiogroup" aria-label="Choose a tip">' + tipBtns + "</div>" +
-      '<div class="donate-custom"><label class="d-lab" for="donate-amount">Or your own amount</label>' +
+      '<div class="donate-custom" id="donate-custom" aria-hidden="true"><div class="dc-inner"><label class="d-lab" for="donate-amount">Your amount</label>' +
       '<div class="tip-field"><span class="tip-cur" aria-hidden="true">$</span>' +
-      '<input id="donate-amount" type="number" inputmode="decimal" min="1.00" max="500" step="0.01" placeholder="2.50" aria-describedby="donate-amount-error"></div>' +
-      '<p id="donate-amount-error" class="tip-error" role="alert" hidden></p></div>' +
-      '<button type="button" class="btn donate-cta" aria-disabled="true">Donate $2.99</button>' +
+      '<input id="donate-amount" type="number" inputmode="decimal" min="1.00" max="500" step="0.01" placeholder="3.00" tabindex="-1" aria-describedby="donate-amount-error"></div>' +
+      '<p id="donate-amount-error" class="tip-error" role="alert" hidden></p></div></div>' +
+      '<button type="button" class="btn donate-cta" aria-disabled="true">Donate</button>' +
       '<p class="donate-note">Paid securely on Creem. A tip gives the Supporter badge and a supporter avatar for 30 days, and nothing else — nobody has to tip to learn.</p>' +
       "</div></div>";
     document.body.appendChild(wrap);
@@ -305,18 +329,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     wrap.querySelector(".donate-mask").addEventListener("click", dClose);
     wrap.querySelector(".donate-x").addEventListener("click", dClose);
-    wrap.querySelectorAll(".d-tip").forEach((b) => {
-      b.addEventListener("click", () => {
-        dPicked = Array.prototype.indexOf.call(wrap.querySelectorAll(".d-tip"), b);
-        wrap.querySelectorAll(".d-tip").forEach((x, j) => {
-          x.classList.toggle("picked", j === dPicked);
-          x.setAttribute("aria-checked", String(j === dPicked));
-        });
-        const input = dInput();
-        if (input) input.value = ""; // a character replaces a typed amount
-        const em = b.querySelector(".d-em");
-        if (em) { em.style.animation = "none"; void em.offsetWidth; em.style.animation = ""; } // bounce again
-        dRefresh();
+    const cards = wrap.querySelectorAll(".d-tip");
+    cards.forEach((b, i) => {
+      b.addEventListener("click", () => dPick(wrap, i, true));
+      // Radio-like: the arrow keys move and select, Tab leaves the group.
+      b.addEventListener("keydown", (e) => {
+        const k = e.key;
+        const next = (k === "ArrowRight" || k === "ArrowDown") ? 1 : (k === "ArrowLeft" || k === "ArrowUp") ? -1 : 0;
+        if (!next) return;
+        e.preventDefault();
+        const j = (i + next + cards.length) % cards.length;
+        dPick(wrap, j, false);
+        cards[j].focus();
       });
     });
     const input = dInput();
@@ -325,11 +349,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const cta = wrap.querySelector(".donate-cta");
       if (cta.getAttribute("aria-disabled") === "true") {
         if (window.cpToast) window.cpToast(dCustom() ? dAmountError(dInput().value) || "Donation checkout is not set up yet." : "Donation checkout is not set up yet.");
+        if (dCustom() && dInput()) dInput().focus();
         return;
       }
-      const url = dCustom() ? CHECKOUT.tip_custom : CHECKOUT[TIPS[dPicked].key];
+      const url = CHECKOUT[TIPS[dPicked].key];
       if (url) location.href = url;
     });
+    dShowAmount(dCustom(), false);
   }
 
   function dOpen() {
