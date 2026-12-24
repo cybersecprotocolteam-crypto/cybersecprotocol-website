@@ -7,12 +7,13 @@
   <meta name="description" content="Refunds for Cybersec Protocol plans and packs bought on the website.">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/refunds.html">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/ui.css">
   <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/ui.js?v=2" defer></script>
+  <script src="/assets/js/ui.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,7 +51,7 @@
     <article class="prose">
       <h1>Refund policy</h1>
       <p class="updated">Last updated: 25 November 2026</p>
-<p>We want you to be happy with what you buy. Purchases on this website are sold by Creem, our merchant of record, which processes refunds.</p>
+<p><span data-store>We want you to be happy with what you buy. </span><span data-store>Purchases on this website are sold by Creem, our merchant of record, which processes refunds.</span><span data-play-only hidden>The Google Play version of the app sells nothing. This policy covers purchases already made elsewhere; Creem, the merchant of record, processes those refunds.</span></p>
       <h2 id="first">1. Your first refund: 14 days</h2>
       <p>If you are not satisfied with a plan or a pack, ask for a refund within <b>14 days</b> of buying it and you will get your money back, no questions asked.</p>
       <p>This no-questions refund is offered <b>once per customer</b> (per email address and per account). After that, we look at each request fairly, and you keep every right that the consumer law of your country gives you.</p>

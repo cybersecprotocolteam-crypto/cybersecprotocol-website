@@ -7,6 +7,7 @@
   <meta name="description" content="Download Cybersec Protocol for Android from Google Play, or get the signed APK and check its fingerprint before installing.">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/download.html">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -80,7 +81,7 @@
         <li>Open it. Android asks to allow your browser or file app to install apps: allow it for this once.</li>
         <li>After installing, go back to <b>Settings &gt; Apps &gt; Special access &gt; Install unknown apps</b> and switch that permission off again.</li>
       </ol>
-      <p>For direct-install updates, the app can check for a newer version when its update service is configured. An update must pass the checksum, package, version and signing checks before Android is asked to install it.</p>
+      <p>The app does not update itself. To update, download the new version from this page, check its fingerprint and install it over the old one.</p>
     </div>
     <div>
       <div class="card">

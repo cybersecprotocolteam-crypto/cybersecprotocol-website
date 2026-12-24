@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing · Cybersec Protocol</title>
-  <meta name="description" content="Cybersec Protocol is free to start. The Elite plan adds every house and more AI help: $5 a month or $50 a year.">
+  <meta name="description" content="Cybersec Protocol is free to start. The Elite plan adds more AI help and more coins: $5 a month or $50 a year.">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/pricing.html">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/ui.css">
-  <script src="/assets/js/main.js?v=2" defer></script>
+  <script src="/assets/js/main.js?v=3" defer></script>
   <script src="/assets/js/ui.js" defer></script>
   <style>
     /* ── Enhanced pricing page styles ── */
@@ -217,7 +218,7 @@
   <div class="wrap">
     <div class="section-head center">
       <h1 style="font-size:clamp(36px,5vw,56px);font-weight:900">Simple, fair pricing</h1>
-      <p class="lead" style="margin:0 auto;font-size:18px">Start free. Upgrade when you want every house and more AI help.</p>
+      <p class="lead" style="margin:0 auto;font-size:18px">Start free. Upgrade when you want more AI help and more coins.</p>
     </div>
     <div class="center"><div class="toggle" role="group" aria-label="Billing period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Yearly · 2 months free</button></div></div>
     <div class="grid grid-2">
@@ -228,10 +229,9 @@
         <ul class="ticks">
           <li>Every lesson, quiz and the daily review (they use coins you earn by learning, and an empty purse never blocks a lesson)</li>
           <li>Algorithms in C and the code editor</li>
-          <li>Houses 1 to 8 and the terminal course</li>
-          <li>10 cloud AI answers a day</li>
+          <li>All 16 houses with their exams, and the terminal course</li>
+          <li>6 AI answers a day, and 10 checks of your written answers in the tutor lessons</li>
           <li>Coins from learning, a daily gift and a weekly vault</li>
-          <li class="no">Houses 9 to 16 (the first task of each is free to try, and you can unlock one with 7.5 coins)</li>
         </ul>
         <a class="btn btn-ghost" href="/download.html">Download free</a>
       </article>
@@ -241,7 +241,8 @@
         <p class="note" data-per-month hidden>That is $4.17 a month: two months free.</p>
         <ul class="ticks">
           <li>Everything in Free</li>
-          <li>All 16 houses, their exams and the AI exam</li>
+          <li>60 AI answers a day, and 60 checks of your written answers in the tutor lessons</li>
+          <li>Lessons, quizzes, retries and labs cost no coins</li>
           <li>100 coins every 30 days</li>
           <li>Priority support</li>
         </ul>
@@ -257,7 +258,7 @@
   <div class="wrap">
     <div class="section-head center">
       <h2>Coins</h2>
-      <p class="muted">Unlock lessons and features. No random rewards, just what you see.</p>
+      <p class="muted">For lessons, quizzes, labs and themes. No random rewards, just what you see.</p>
     </div>
     <div class="step-boxes" id="coinVaults">
       <div class="step-card active" data-vault="small">
@@ -267,7 +268,7 @@
           <span class="step-status">Popular</span>
         </div>
         <h3 class="step-title">Coin Vault</h3>
-        <p class="step-desc">Perfect for trying out premium features and unlocking a few lessons.</p>
+        <p class="step-desc">For new lessons, quizzes, labs and themes.</p>
         <div class="step-price">$1.99</div>
         <div class="step-extra">
           <div class="step-extra-inner">

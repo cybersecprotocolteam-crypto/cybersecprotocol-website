@@ -7,6 +7,7 @@
   <meta name="description" content="What the CyberAi assistant does, what it never does, exactly who writes the answers (Claude, made by Anthropic), what is sent, the daily limit, how to report an answer and how to switch the cloud off.">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/cyberai.html">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -43,34 +44,33 @@
     <h2>What it does</h2>
     <ul>
       <li>Explains lessons and answers your questions in the chat.</li>
-      <li>Sets the CyberAi exam in each Action House and grades it.</li>
-      <li>Summarises stories in Cases and answers your questions about them.</li>
-      <li>Writes the daily news quiz and gives feedback on your written answers in the AI tutor lessons.</li>
+      <li>Summarises stories in Cases and answers your questions about them. It searches the web only when you ask it to.</li>
+      <li>Gives feedback on your written answers in the AI tutor lessons.</li>
     </ul>
 
     <h2>What it never does</h2>
     <ul>
       <li>Sends nothing to the cloud until you allow it, once. You can turn the cloud off at any time: choose “CyberAi Local” in the chat, or turn off cloud review in the tutor.</li>
       <li>Never reads your messages, contacts, photos or the list of your apps.</li>
-      <li>With the cloud off, or once today’s answers are used up, your phone answers by itself and sends nothing.</li>
+      <li>With the cloud off, or once today’s answers are used up, the chat answers on your phone and sends nothing.</li>
     </ul>
 
     <h2>Who writes the answers, and what is sent</h2>
-    <p>The answers are written by <b>Claude Haiku 5.5, an AI model made by Anthropic</b>. The app never holds the AI key: your text goes from the app to <b>our own server</b>, which checks that the request comes from this app and from a signed-in account, and passes it on to Anthropic. Only what the question needs is sent, and only when you use it:</p>
+    <p>The answers are written by <b>Claude Haiku 5.5, an AI model made by Anthropic</b>. The app never holds the AI key: your text goes from the app to <b>our own server</b>, which checks that the request comes from this app and from a signed-in account with a confirmed email, and passes it on to Anthropic. Only what the question needs is sent, and only when you use it:</p>
     <ul>
-      <li><b>Chat:</b> the question you type, and the lesson’s title when you ask from a lesson.</li>
+      <li><b>Chat:</b> the question you type, and up to 8 earlier messages of the same chat.</li>
       <li><b>The AI tutor:</b> the lesson question, the lesson’s model answer and the answer you wrote (up to 700 characters).</li>
-      <li><b>A story:</b> your question, its headline, the site’s short description and a short excerpt; a summary sends the article’s text.</li>
-      <li><b>An Action House:</b> the house’s topic and your answers.</li>
-      <li><b>The news quiz:</b> the day’s headlines.</li>
+      <li><b>Ask AI in Cases:</b> your question, the titles, sources and short summaries of up to 40 stories from your list, and the last two questions and answers of that chat. A web search, only when you tap it, sends your question and the answer above it.</li>
+      <li><b>A summary:</b> the article’s title and text.</li>
     </ul>
-    <p>Your name, email address and phone identifiers are <b>not</b> sent to Anthropic. Anthropic deletes the text sent through its API from its systems within 30 days; the exceptions are a legal duty, and content its safety systems flag as breaking its usage policy, which it may keep longer (up to 2 years). Our server keeps no copy of what you wrote: it keeps only a daily counter linked to your account for about a day. Never type passwords, codes or personal data. See also <a href="/internet.html">When the app uses the internet</a> and the <a href="/privacy.html#leave">privacy policy</a>.</p>
+    <p>Your name, email address and phone identifiers are <b>not</b> sent to Anthropic. Anthropic deletes the text sent through its API from its systems within 30 days; the exceptions are a legal duty, and content its safety systems flag as breaking its usage policy, which it may keep longer (up to 2 years). Our server keeps no copy of what you wrote: it keeps daily counters linked to your account and, for the tutor, your marks and the short feedback, set to expire after about 1 to 2 days. Never type passwords, codes or personal data. See also <a href="/internet.html">When the app uses the internet</a> and the <a href="/privacy.html#leave">privacy policy</a>.</p>
 
     <h2>Daily limits</h2>
-    <p>Our server allows 10 cloud AI answers a day for each account, shared by the chat, the questions about stories, summaries and the house exams. The AI tutor has its own count: 10 a day, or 60 with Elite. A new day starts at midnight UTC. When they are used up, or the cloud is off, your phone answers by itself and sends nothing.</p>
+    <p>You need an account to use CyberAi, and a confirmed email for the cloud AI; guests cannot use it. Our server allows <b>6 answers a day</b> on the free plan and <b>60 with Elite</b>, shared by the chat, the questions about stories and summaries. A web search counts as 2. Checking a written answer in the AI tutor lessons has its own count: 10 a day, or 60 with Elite. A new day starts at midnight UTC. When they are used up, or the cloud is off, the chat answers on your phone and sends nothing.</p>
 
     <h2>Report a wrong or unsafe answer</h2>
-    <p>The AI can be wrong. Press and hold a message to open its options: <b>Report</b> sends that answer and your reason to our team from inside the app. We keep reports for 90 days. You can also copy the message or read more about AI mistakes there.</p>
+    <p>The AI can be wrong. Press and hold a message to open its options: <b>Report</b> sends that answer and your reason to our team from inside the app. Reports are set to expire after 90 days. You can also copy the message or read more about AI mistakes there.</p>
+    <p>Check anything important against the lesson or the story’s own source. Anthropic explains <a href="https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on" rel="noopener">why its AI can give wrong answers</a>.</p>
 
     <h2>Who can use it</h2>
     <p>The app, and so CyberAi, is for people aged 13 and over. Never write personal details in a chat: no full name, address, phone number or passwords.</p>

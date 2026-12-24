@@ -7,6 +7,7 @@
   <meta name="description" content="Cybersec Protocol is an Android app that teaches cybersecurity and programming with interactive lessons, a C editor, security houses and real phone protection.">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -179,7 +180,7 @@
               <div class="secnav"><span class="sel">All</span><span>CVE</span><span>Breaches</span></div>
               <div class="mini-card news"><div class="src">NVD · CVE</div><div class="t">Cross-site scripting flaw in a chat plugin</div><span class="learn">Learn it: XSS</span></div>
               <div class="mini-card news"><div class="src">Security news</div><div class="t">Cloud storage left open exposes customer files</div><span class="learn">Learn it: Cloud misconfigurations</span></div>
-              <div class="mini-card news"><div class="src">Security news</div><div class="t">Phishing wave imitates parcel delivery</div><div class="react"><span class="mine">Shield 12</span><span>Alarm 5</span></div></div>
+              <div class="mini-card news"><div class="src">Security news</div><div class="t">Phishing wave imitates parcel delivery</div></div>
             </section>
 
 <nav class="appnav" aria-hidden="true">
@@ -226,9 +227,9 @@
         <p class="muted" style="max-width:660px;margin:12px auto 0">An Android app that teaches the basics of cybersecurity and programming in short, hands-on lessons. You answer, practise in safe simulations, and then protect your own phone. It is free to start.</p>
       </div>
       <div class="stats">
-        <div class="stat" data-to="104" data-of="110"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><span class="num">0</span></div><p>short lessons</p></div>
+        <div class="stat" data-to="110" data-of="110"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><span class="num">0</span></div><p>short lessons</p></div>
         <div class="stat" data-to="16" data-of="16"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><span class="num">0</span></div><p>houses on the Cyber Trail</p></div>
-        <div class="stat" data-to="104" data-of="120" data-suffix=""><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><span class="num">0</span></div><p>real steps for your own phone</p></div>
+        <div class="stat" data-to="48" data-of="48" data-suffix=""><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><span class="num">0</span></div><p>real steps for your own phone</p></div>
         <div class="stat" data-to="0" data-of="1"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><span class="num">0</span></div><p>trackers on this website</p></div>
       </div>
       <div class="marquee" style="margin-top:26px" aria-label="Topics in the app"><div class="marquee-track">
@@ -334,7 +335,7 @@
         <article class="tile w2 spot"><h3>Hands-on boards</h3><p class="sub">Switches, sliders, step players and tables you can play with, so an idea becomes something you did.</p></article>
         <article class="tile w2 spot"><h3>Live threat browser</h3><p class="sub">This week's vulnerabilities and security news from trusted sources, with a link from each story to the lesson that explains it. It loads only after you allow the internet for it.</p></article>
         <article class="tile w3 spot glow-border"><h3>CyberAi, your study partner</h3><p class="sub">Ask about a lesson or a story in simple words. Cloud answers only after you allow it; CyberAi Local answers on your phone and sends nothing.</p></article>
-        <article class="tile w3 spot"><h3>Fair by design</h3><p class="sub">Coins come from learning. A wrong answer never costs one. Paid packs say exactly what is inside, and nothing random is sold for money.</p></article>
+        <article class="tile w3 spot"><h3>Fair by design</h3><p class="sub">Coins come from learning. A wrong answer never costs one.<span data-store> Paid packs say exactly what is inside, and nothing random is sold for money.</span></p></article>
       </div>
     </div>
   </section>
@@ -369,10 +370,10 @@
     <div class="wrap">
       <div class="section-head center"><h2>Questions people ask</h2></div>
       <div style="max-width:760px;margin:0 auto">
-        <details><summary>Is it really free?</summary><p>Yes. Every lesson, the first eight houses, the terminal course and the code editor are free to use. The Elite plan unlocks the other houses (the first task of each is free to try, or you can unlock one with 7.5 coins you earned) and gives more AI answers a day.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes. Every lesson, all 16 houses, the terminal course and the code editor are free to use; new lessons use coins you earn, and an empty purse never blocks one. The Elite plan gives more AI answers a day and more coins.</p></details>
         <details><summary>Do I need to know anything first?</summary><p>No. The lessons start from zero, and the Algorithms module teaches C from the first line.</p></details>
         <details><summary>Does it teach hacking?</summary><p>It teaches how attacks work so you can defend against them, always with permission and the law in mind. Practice happens in safe simulations, never on real systems.</p></details>
-        <details><summary>Google Play or APK?</summary><p>Google Play is the easiest and updates through Google Play. If you already have the app, continue updating from the same source. An APK from another source may be rejected if its signing key differs. Uninstalling can erase data stored on your phone; see the download page before switching.</p></details>
+        <details data-store><summary>Google Play or APK?</summary><p>Google Play is the easiest and updates through Google Play. If you already have the app, continue updating from the same source. An APK from another source may be rejected if its signing key differs. Uninstalling can erase data stored on your phone; see the download page before switching.</p></details>
         <p class="center" style="margin-top:18px"><a href="/faq.html">All questions →</a></p>
       </div>
     </div>
@@ -393,6 +394,6 @@
     <div class="copy"><span>© <span data-year>2026</span> Cybersec Protocol</span><span>No cookies. No trackers. Just a website.</span></div>
   </div>
 </footer>
-<div class="mobile-bar" aria-hidden="false"><span><b>Cybersec Protocol</b><br><small class="muted">Free to start</small></span><a class="btn btn-primary" href="/download.html">Download</a></div>
+<div class="mobile-bar" data-store aria-hidden="false"><span><b>Cybersec Protocol</b><br><small class="muted">Free to start</small></span><a class="btn btn-primary" href="/download.html">Download</a></div>
 </body>
 </html>

@@ -7,6 +7,7 @@
   <meta name="description" content="Why Cybersec Protocol exists, who makes it, and the principles behind it.">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/about.html">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -40,13 +41,13 @@
     <h1>About Cybersec Protocol</h1>
     <p class="lead">Most people are told to "be careful online" and never shown how. Cybersec Protocol exists to change that: to teach how attacks really work, how to defend against them, and how to write the code that does it, in a way that fits in a few minutes a day.</p>
     <h2>Who we are</h2>
-    <p>Cybersec Protocol is an independent app, designed and built by a small team. We are independent and we do not sell data. The app is paid for by people who choose a plan.</p>
+    <p>Cybersec Protocol is an independent app, designed and built by a small team. We are independent and we do not sell data.<span data-store> The app is paid for by people who choose a plan.</span></p>
     <h2>What we believe</h2>
     <ul>
       <li><b>Learning is doing.</b> Every idea comes with something to try: a question, a game, code to run or a command to type.</li>
       <li><b>Security is for everyone.</b> The basics (a screen lock, updates, a password manager, two-step sign-in) are free in the app, for everyone, forever.</li>
-      <li><b>Fair rewards.</b> Coins come from learning. A wrong answer never costs a coin, and nothing random is sold for money.</li>
-      <li><b>Privacy first.</b> Your code, your progress and your phone checks stay on your phone, unless you sign in: then your progress and wallet are also saved to your account so they follow you to a new phone. Guests need no email: the app gives a guest an anonymous account id (no name, no email) and keeps their progress on the phone.</li>
+      <li><b>Fair rewards.</b> Coins come from learning. A wrong answer never costs a coin<span data-store>, and nothing random is sold for money</span>.</li>
+      <li><b>Privacy first.</b> Your code and your phone checks stay on your phone. Your progress and coins stay there too, unless you have an account with a confirmed email: then they are also saved to your account so they follow you to a new phone. Guests need no email: the app gives a guest an anonymous account id (no name, no email) and keeps their progress on the phone.</li>
       <li><b>Ethics always.</b> We teach attacks so people can defend. Practising on systems you do not own or have no written permission to test is illegal, and the app says so.</li>
     </ul>
     <h2>What is inside</h2>
