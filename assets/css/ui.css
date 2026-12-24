@@ -12,6 +12,10 @@
 :root[data-accent="mint"] { --accent: var(--mint); --ring: rgba(61, 220, 151, 0.55); }
 :root[data-accent="amber"] { --accent: var(--amber); --ring: rgba(255, 176, 32, 0.55); }
 
+/* "only": a phone browser that forces dark on websites (Chrome's "Dark theme for sites") repainted the light theme
+   black, so the theme button seemed to do nothing. This tells it to leave the light theme as it is. */
+:root[data-theme="light"] { color-scheme: only light; }
+
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
@@ -28,6 +32,26 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 .k-btn:hover { border-color: var(--accent); color: var(--text); }
 .k-btn kbd { font: 700 11px ui-monospace, Menlo, Consolas, monospace; padding: 3px 6px; border: 1px solid var(--hair); border-radius: 6px; background: var(--bg-2); color: var(--muted); }
 @media (max-width: 860px) { .k-btn span, .k-btn kbd { display: none; } .k-btn { width: 38px; padding: 0; justify-content: center; order: 1; margin-left: auto; } .theme-btn { margin-left: 8px; order: 1; } }
+/* Phones and small tablets: Download stays in the header, and the menu has the theme and the search by name (ui.js). */
+.nav-dl, .nav-links .nav-act { display: none; }
+@media (max-width: 860px) {
+  .nav { gap: 8px; }
+  .nav .k-btn, .nav .theme-btn, .nav .menu-btn { margin-left: 0; }
+  .nav .brand { margin-right: auto; }
+  .nav .nav-dl { display: inline-flex; order: 1; flex: none; padding: 9px 12px; border-radius: 10px; font-size: 14px; line-height: 1.2; white-space: nowrap; }
+  .nav .menu-btn { flex: none; }
+  .nav-links { top: 100%; }
+  .nav-links .nav-act { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: none; color: var(--muted); font: inherit; font-weight: 600; font-size: 15px; text-align: left; cursor: pointer; }
+  .nav-links .nav-act:hover { background: var(--panel); color: var(--text); }
+}
+/* Narrow phones: the name on two lines, and the search only in the menu, so nothing leaves the screen. */
+@media (max-width: 560px) {
+  .nav .k-btn { display: none; }
+  .nav .brand { gap: 8px; font-size: 14px; line-height: 1.15; }
+  .nav .brand span b { display: block; }
+}
+@media (max-width: 350px) { .nav .brand span { display: none; } }
+@media (max-width: 270px) { .nav .nav-dl { display: none; } }
 .to-top { position: fixed; right: 18px; bottom: 18px; z-index: 55; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair); background: var(--glass); backdrop-filter: blur(10px); color: var(--text); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease, border-color .2s; display: grid; place-items: center; }
 .to-top.on { opacity: 1; pointer-events: auto; transform: none; }
 .to-top:hover { border-color: var(--accent); }
@@ -279,6 +303,6 @@ details[open] > summary { color: var(--accent); }
   .mark, .pulse { animation-duration: 8s; }
 }
 @media print {
-  .site-header, .progress, .to-top, .k-btn, .theme-btn, .mobile-bar, .chips-bar, .mesh, .toc-rail { display: none !important; }
+  .site-header, .progress, .to-top, .k-btn, .theme-btn, .nav-dl, .mobile-bar, .chips-bar, .mesh, .toc-rail { display: none !important; }
   body { background: #fff; color: #000; }
 }
