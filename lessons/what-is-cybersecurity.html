@@ -3,17 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What Is Cybersecurity?: a free lesson | Cybersec Protocol</title>
+  <title>What Is Cybersecurity? A free lesson | Cybersec Protocol</title>
   <meta name="description" content="Cybersecurity is the practice of protecting devices, networks, accounts and data from people who want to steal, change or break them. It covers your...">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
-  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success|refunds)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/lessons/what-is-cybersecurity.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What Is Cybersecurity? A free lesson | Cybersec Protocol">
+  <meta property="og:description" content="Cybersecurity is the practice of protecting devices, networks, accounts and data from people who want to steal, change or break them. It covers your...">
+  <meta property="og:url" content="https://cybersecprotocol.app/lessons/what-is-cybersecurity.html">
+  <meta property="og:image" content="https://cybersecprotocol.app/assets/img/img.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/ui.css">
-  <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/ui.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261225">
+  <link rel="stylesheet" href="/assets/css/ui.css?v=20261225">
+  <script src="/assets/js/main.js?v=20261225" defer></script>
+  <script src="/assets/js/ui.js?v=20261225" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +37,7 @@
       <a href="/about.html">About</a>
       <a class="btn btn-primary" href="/download.html">Download</a>
     </div>
-    <button class="theme-btn" type="button" aria-label="Switch to the light theme" title="Switch between dark and light"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button>
+    <button class="theme-btn" type="button" aria-label="Switch to the light theme" title="Switch between dark and light"><svg class="theme-ico" viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path fill="#fff" d="M0 0h24v24H0z"/><circle class="cut" cx="17.2" cy="7.4" r="7.4" fill="#000"/></mask><g mask="url(#theme-cut)"><circle class="core" cx="12" cy="12" r="9"/></g><g class="rays"><path d="M12 1.9v2.5"/><path d="M12 19.6v2.5"/><path d="M1.9 12h2.5"/><path d="M19.6 12h2.5"/><path d="m4.86 4.86 1.77 1.77"/><path d="m17.37 17.37 1.77 1.77"/><path d="m4.86 19.14 1.77-1.77"/><path d="m17.37 6.63 1.77-1.77"/></g></svg></button>
   </nav>
 </header>
 
@@ -40,7 +46,7 @@
   <div class="wrap prose">
     <p class="muted"><a href="/lessons.html">Free lessons</a> / Intro to Cybersecurity</p>
     <h1>What Is Cybersecurity?</h1>
-    <p class="muted">Intro to Cybersecurity · about 5 minutes</p>
+    <p class="muted">Intro to Cybersecurity · about 4 minutes</p>
     <h2>1. Protecting what matters</h2>
 <p>Cybersecurity is the practice of protecting devices, networks, accounts and data from people who want to steal, change or break them. It covers your phone and your social media accounts as much as a bank's servers. Every message you send, every photo you keep and every payment you make depends on it.</p>
 <aside class="card" style="margin:18px 0"><p><b>Analogy</b></p><p>Think of your digital life as a house. Passwords are the locks, alerts are the alarm, and backups are the insurance. Cybersecurity is everything that keeps the house safe, and that helps you recover when something goes wrong.</p></aside>
@@ -52,7 +58,7 @@
 <p>Most attackers are not movie hackers. They are criminals after money (stolen accounts, ransomware, scams), people collecting data to sell, and sometimes governments spying on each other. Most attacks start with something simple: a reused password, a fake message, or an app that was never updated.</p>
 <aside class="card" style="margin:18px 0"><p><b>Real-World</b></p><p>Many large breaches began with a single phishing email or one leaked password. That is good news: the habits you will learn here (strong, unique passwords, two-step verification, updates, thinking before you click) stop most real attacks.</p></aside>
 <aside class="card" style="margin:18px 0"><p><b>Key Takeaway</b></p><p>Cybersecurity protects confidentiality, integrity and availability. Attacks usually exploit simple mistakes, so simple habits protect you. Next: the map of the field, and how the modules of this app fit into it.</p></aside>
-    <h2>More in this module, inside the app</h2><ul><li>The Map of Cybersecurity</li><li>How to Learn Cybersecurity</li><li>Recommended Courses</li></ul>
+    <h2>More in this module, inside the app</h2><ul><li>What You Are Protecting</li><li>Who Attacks, and Why</li><li>Weak Spots and Attacks</li><li>The Three Goals of Security</li><li>Passwords and a Second Step</li><li>Spotting a Fake Message</li><li>The Map of Cybersecurity</li><li>How to Learn Cybersecurity</li><li>Recommended Courses</li></ul>
     <div class="cta-row" style="margin-top:28px">
       <a class="btn btn-primary" href="/download.html">Continue in the app</a>
       <a class="btn btn-ghost" href="/quiz.html">Take the free quiz</a>

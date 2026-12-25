@@ -1,4 +1,4 @@
-# Small vault — $1.99 / 40 coins (Creem key: `vault_small`)
+# Small vault — $1.99 / 50 coins (Creem key: `vault_small`)
 
 > Small steel coin vault icon for a cybersecurity learning app. A compact
 > brushed-steel safe with a rounded door, four bolts, a small shield emblem

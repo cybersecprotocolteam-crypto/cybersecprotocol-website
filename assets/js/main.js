@@ -3,12 +3,12 @@
 // RELEASE is the one place to update when a new version ships: the download
 // buttons, the APK details and the Google Play link all read from it.
 const RELEASE = {
-  version: "1.0.1",
+  version: "1.1.14",
   // Published APK (same site). Leave as is, or point to a GitHub Release asset.
   apk: "/download/cybersec-protocol.apk",
   // Fill these in when the signed APK is published (see the website README).
-  sizeMb: "16.5",
-  sha256: "0f096455c96dc75f918a999173e302e4d3ef199e326dc8d01d4072886b510f3c",
+  sizeMb: "16.8",
+  sha256: "3486ae268ada213c84c66912ffac7976e59fb0c7b1747c7d8c883f60d28b88f5",
   certSha256: "adcef5eb79e6016ecd49b3510d6d3abbe40556338ef6b6899a9ba79bd8e0370e",
   minAndroid: "Android 8.0 or newer",
   apkReady: true,
@@ -44,7 +44,7 @@ const FROM_PLAY = (() => {
     return asked || sessionStorage.getItem("cp-app") === "play";
   } catch (e) { return asked; } // storage blocked: this page only
 })();
-if (FROM_PLAY && /^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname)) location.replace("/?app=play");
+if (FROM_PLAY && /^\/(pricing|download|success|refunds)(\.html)?\/?$/i.test(location.pathname)) location.replace("/?app=play");
 
 function hideStoreLinks() {
   if (!FROM_PLAY) return;
@@ -52,7 +52,7 @@ function hideStoreLinks() {
   // Taken out, not only hidden: the FAQ search and the contents list read the text of the page.
   document.querySelectorAll("[data-store]").forEach((el) => el.remove());
   document.querySelectorAll("[data-play-only]").forEach((el) => { el.hidden = false; });
-  const sel = 'a[href*="pricing"], a[href*="download"], a[href*="creem.io"], [data-download="apk"], [data-offer], [data-plan], [data-support]';
+  const sel = 'a[href*="pricing"], a[href*="download"], a[href*="creem.io"], a[href*="refunds"], [data-download], [data-offer], [data-plan], [data-support]';
   document.querySelectorAll(sel).forEach((el) => {
     // A footer item holds only its link: hide the whole item, so no empty bullet is left.
     const li = el.closest("li");
@@ -165,7 +165,6 @@ document.addEventListener("DOMContentLoaded", () => {
         el.innerHTML = period === "year" ? el.dataset.yearPrice + " <small>/ year</small>" : el.dataset.month + " <small>/ month</small>";
       });
       document.querySelectorAll("[data-per-month]").forEach((el) => { el.hidden = period !== "year"; });
-      document.querySelectorAll("[data-billing-art]").forEach((el) => { el.hidden = el.dataset.billingArt !== period; });
       document.querySelectorAll("[data-plan]").forEach((a) => {
         const key = a.dataset.plan + "_" + period;
         const url = CHECKOUT[key];

@@ -10,11 +10,7 @@
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   function el(tag, cls, html) { var e = doc.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
-  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
-  // ── accent colour (this browser only) ──
-  var accent = store("cp-accent");
-  if (accent) root.setAttribute("data-accent", accent);
 
   // ── toasts ──
   var toasts = el("div", "toasts"); toasts.setAttribute("role", "status"); toasts.setAttribute("aria-live", "polite");
@@ -132,79 +128,9 @@
     });
   }
 
-  // ── the command palette ──
-  var PAGES = [
-    ["🏠", "Home", "What the app is", "/", "home start"],
-    ["⬇️", "Download", "Get the app and verify it", "/download.html", "apk install get android google play"],
-    ["💳", "Pricing", "Free and Elite", "/pricing.html", "price plan elite cost buy"],
-    ["❓", "FAQ", "Questions people ask", "/faq.html", "questions help"],
-    ["📖", "Free lessons", "Read lessons in the browser", "/lessons.html", "learn lesson read"],
-    ["🧠", "Free quiz", "Try ten questions", "/quiz.html", "test practice"],
-    ["🗺️", "Learn cybersecurity", "A beginner guide", "/learn-cybersecurity.html", "guide beginner start"],
-    ["🧭", "Basics roadmap", "What to learn first", "/cybersecurity-roadmap.html", "path steps"],
-    ["🤖", "CyberAi", "The study partner", "/cyberai.html", "ai claude anthropic assistant chat"],
-    ["🔒", "Privacy policy", "What we keep and why", "/privacy.html", "data"],
-    ["🌐", "Internet use", "When the app uses the internet", "/internet.html", "network"],
-    ["📜", "Terms of use", "The rules", "/terms.html", "legal"],
-    ["💸", "Refunds", "How refunds work", "/refunds.html", "refund money back"],
-    ["🛡️", "Report a vulnerability", "Found a problem? Tell us", "/security.html", "bug security report"],
-    ["✉️", "Contact", "Write to the team", "/contact.html", "email support help"],
-    ["ℹ️", "About", "Who makes it", "/about.html", "team"],
-    ["🗑️", "Delete your account", "Remove your data", "/delete-account.html", "erase"]
-  ];
-  // Opened from the Google Play app (see main.js): no way to the pricing or the download page from here.
-  if (root.classList.contains("from-play")) PAGES = PAGES.filter(function (p) { return !/^\/(pricing|download)/.test(p[3]); });
-  var ACTIONS = [
-    ["🌗", "Switch theme", "Dark or light", function () { var b = $(".theme-btn"); if (b) b.click(); }],
-    ["🎨", "Accent: teal", "Colour of highlights", function () { setAccent(""); }],
-    ["🎨", "Accent: violet", "Colour of highlights", function () { setAccent("violet"); }],
-    ["🎨", "Accent: mint", "Colour of highlights", function () { setAccent("mint"); }],
-    ["🎨", "Accent: amber", "Colour of highlights", function () { setAccent("amber"); }],
-    ["⌨️", "Keyboard shortcuts", "Press ? any time", function () { openKeys(); }],
-    ["💬", "Join the Discord", "Ask questions", function () { window.open("https://discord.gg/BJmNWwPAj", "_blank", "noopener"); }]
-  ];
-  function setAccent(a) { if (a) { root.setAttribute("data-accent", a); store("cp-accent", a); } else { root.removeAttribute("data-accent"); store("cp-accent", ""); } window.cpToast("Accent changed"); }
+  var tb = $(".theme-btn");
 
-  var back = el("div", "pal-back"); back.hidden = true;
-  back.innerHTML = '<div class="pal" role="dialog" aria-modal="true" aria-label="Search the site"><div class="pal-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg><input type="text" placeholder="Search pages and actions" aria-label="Search pages and actions" autocomplete="off" spellcheck="false"></div><ul class="pal-list" role="listbox"></ul><div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div>';
-  doc.body.appendChild(back);
-  var pin = $("input", back), plist = $(".pal-list", back), cur = 0, shown = [], lastFocus = null;
-  function render(q) {
-    q = (q || "").toLowerCase().trim(); shown = []; plist.innerHTML = "";
-    function group(t) { plist.appendChild(el("li", "pal-group", t)); }
-    var pg = PAGES.filter(function (p) { return !q || (p[1] + " " + p[2] + " " + p[4]).toLowerCase().indexOf(q) > -1; });
-    var ac = ACTIONS.filter(function (a) { return !q || (a[1] + " " + a[2]).toLowerCase().indexOf(q) > -1; });
-    if (pg.length) group("Pages"); pg.forEach(function (p) { shown.push({ ic: p[0], t: p[1], s: p[2], go: function () { location.href = window.cpPlayUrl ? window.cpPlayUrl(p[3]) : p[3]; } }); });
-    if (ac.length) group("Actions"); ac.forEach(function (a) { shown.push({ ic: a[0], t: a[1], s: a[2], go: a[3] }); });
-    if (!shown.length) { plist.appendChild(el("li", "pal-group", "Nothing found")); }
-    // rebuild the list in order with the groups
-    plist.innerHTML = ""; var idx = 0;
-    if (pg.length) { group("Pages"); pg.forEach(function () { add(shown[idx++]); }); }
-    if (ac.length) { group("Actions"); ac.forEach(function () { add(shown[idx++]); }); }
-    if (!shown.length) group("Nothing found");
-    cur = 0; mark();
-    function add(it) {
-      var li = el("li", "pal-item", '<span class="ic">' + it.ic + '</span><span>' + it.t + '<small>' + it.s + '</small></span>'); li.setAttribute("role", "option");
-      li.addEventListener("click", function () { close(); it.go(); });
-      li.addEventListener("pointermove", function () { cur = shown.indexOf(it); mark(); });
-      li._it = it; plist.appendChild(li);
-    }
-  }
-  function mark() { $$(".pal-item", plist).forEach(function (li, i) { li.setAttribute("aria-selected", String(i === cur)); if (i === cur) li.scrollIntoView({ block: "nearest" }); }); }
-  function open() { lastFocus = doc.activeElement; back.hidden = false; pin.value = ""; render(""); setTimeout(function () { pin.focus(); }, 0); }
-  function close() { back.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  pin.addEventListener("input", function () { render(pin.value); });
-  pin.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowDown") { e.preventDefault(); cur = Math.min(shown.length - 1, cur + 1); mark(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); cur = Math.max(0, cur - 1); mark(); }
-    else if (e.key === "Enter" && shown[cur]) { e.preventDefault(); close(); shown[cur].go(); }
-  });
-  back.addEventListener("pointerdown", function (e) { if (e.target === back) close(); });
-  var k = el("button", "k-btn", '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg><span>Search</span><kbd>Ctrl K</kbd>');
-  k.type = "button"; k.setAttribute("aria-label", "Search the site (Ctrl or Command K)"); k.addEventListener("click", open);
-  var tb = $(".theme-btn"); if (tb && tb.parentNode) tb.parentNode.insertBefore(k, tb);
-
-  // ── phones: Download beside the menu button, and the theme and the search by name inside the menu (ui.css shows them) ──
+  // ── phones: Download beside the menu button, and the theme by name inside the menu (ui.css shows them) ──
   var menuBtn = $(".menu-btn"), nav = $(".nav-links");
   if (menuBtn && nav) {
     // Never for a visit from the Google Play app: that visit offers no APK (see main.js).
@@ -212,10 +138,6 @@
       var dl = el("a", "btn btn-primary nav-dl", "Download"); dl.href = "/download.html";
       menuBtn.parentNode.insertBefore(dl, menuBtn);
     }
-    var closeMenu = function () { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); };
-    var find = el("button", "nav-act", "Search the site"); find.type = "button";
-    find.addEventListener("click", function () { closeMenu(); open(); });
-    nav.appendChild(find);
     if (tb) {
       var themeAct = el("button", "nav-act"); themeAct.type = "button";
       var nameTheme = function () { themeAct.textContent = root.getAttribute("data-theme") === "light" ? "Switch to the dark theme" : "Switch to the light theme"; };
@@ -225,27 +147,6 @@
       nav.appendChild(themeAct);
     }
   }
-  if (/Mac|iPhone|iPad/.test(navigator.platform)) { var kb = $("kbd", k); if (kb) kb.textContent = "⌘ K"; }
-
-  // ── the shortcuts sheet ──
-  var kback = el("div", "pal-back"); kback.hidden = true;
-  kback.innerHTML = '<div class="pal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="keys"><h2>Keyboard shortcuts</h2><div><span>Search the site</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd></span></div><div><span>This sheet</span><span><kbd>?</kbd></span></div><div><span>Switch theme</span><span><kbd>T</kbd></span></div><div><span>Back to the top</span><span><kbd>G</kbd> then <kbd>T</kbd></span></div><div><span>Close any window</span><span><kbd>Esc</kbd></span></div></div></div>';
-  doc.body.appendChild(kback);
-  function openKeys() { kback.hidden = false; }
-  kback.addEventListener("pointerdown", function (e) { if (e.target === kback) kback.hidden = true; });
-
-  var g = false;
-  doc.addEventListener("keydown", function (e) {
-    var typing = /INPUT|TEXTAREA|SELECT/.test((doc.activeElement || {}).tagName || "") || (doc.activeElement && doc.activeElement.isContentEditable);
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); back.hidden ? open() : close(); return; }
-    if (e.key === "Escape") { if (!back.hidden) close(); if (!kback.hidden) kback.hidden = true; return; }
-    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === "/") { e.preventDefault(); open(); }
-    else if (e.key === "?") { openKeys(); }
-    else if (e.key.toLowerCase() === "t" && !g) { var b = $(".theme-btn"); if (b) b.click(); }
-    else if (e.key.toLowerCase() === "g") { g = true; setTimeout(function () { g = false; }, 900); }
-    if (g && e.key.toLowerCase() === "t") { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); g = false; }
-  });
 })();
 
 // Tabs on the pages other than home (the system checker on the download page).

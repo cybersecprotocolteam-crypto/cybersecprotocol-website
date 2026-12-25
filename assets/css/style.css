@@ -35,7 +35,7 @@
   --line: rgba(20, 40, 90, 0.16);
   --text: #0b1530;
   --muted: #46557a;
-  --teal: #0a7ea4;
+  --teal: #08759a;
   --mint: #0b8a5b;
   --violet: #5848d6;
   --amber: #b36a00;
@@ -105,12 +105,20 @@ a:hover { text-decoration: underline; }
   .nav-links .btn { margin: 6px 0 0; text-align: center; justify-content: center; }
 }
 
-.theme-btn { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; display: grid; place-items: center; margin-left: 8px; }
-.theme-btn:hover { border-color: var(--teal); }
-.theme-btn svg { width: 18px; height: 18px; }
-.theme-btn .sun { display: none; }
-:root[data-theme="light"] .theme-btn .moon { display: none; }
-:root[data-theme="light"] .theme-btn .sun { display: block; }
+.theme-btn { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: #c9d3ff; cursor: pointer; display: grid; place-items: center; margin-left: 8px; transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease, transform .15s ease; }
+.theme-btn:hover { border-color: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 16%, transparent); }
+.theme-btn:active { transform: scale(.94); }
+:root[data-theme="light"] .theme-btn { color: #c76a00; }
+/* One drawing for both themes: the shadow slides away and the disc shrinks into a sun with rays. */
+.theme-ico { width: 21px; height: 21px; display: block; overflow: visible; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.theme-ico .core { fill: currentColor; transform-origin: 12px 12px; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+.theme-ico .cut { transition: transform .45s ease; }
+.theme-ico .rays { stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; fill: none; transform-origin: 12px 12px; transform: scale(.4) rotate(-45deg); opacity: 0; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1), opacity .25s ease; }
+:root[data-theme="light"] .theme-ico .core { transform: scale(.52); }
+:root[data-theme="light"] .theme-ico .cut { transform: translate(12px, -12px); }
+:root[data-theme="light"] .theme-ico .rays { transform: none; opacity: 1; }
+:root:not([data-theme="light"]) .theme-ico { transform: rotate(-8deg); }
+@media (prefers-reduced-motion: reduce) { .theme-btn, .theme-ico, .theme-ico * { transition: none; } }
 @media (max-width: 860px) { .theme-btn { order: 1; margin-left: auto; } .menu-btn { order: 2; margin-left: 8px; } }
 
 /* Buttons */
@@ -387,7 +395,7 @@ code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, mono
 }
 
 /* A visit from the Google Play app (main.js, FROM_PLAY): no price, no purchase, no APK, from the first paint. */
-html.from-play [data-store], html.from-play a[href*="pricing"], html.from-play a[href*="download"], html.from-play a[href*="creem.io"],
-html.from-play [data-download="apk"], html.from-play [data-offer], html.from-play [data-plan], html.from-play [data-support] { display: none !important; }
-html.from-play li:has(> a[href*="pricing"]:only-child), html.from-play li:has(> a[href*="download"]:only-child) { display: none; }
+html.from-play [data-store], html.from-play a[href*="pricing"], html.from-play a[href*="download"], html.from-play a[href*="creem.io"], html.from-play a[href*="refunds"],
+html.from-play [data-download], html.from-play [data-offer], html.from-play [data-plan], html.from-play [data-support] { display: none !important; }
+html.from-play li:has(> a[href*="pricing"]:only-child), html.from-play li:has(> a[href*="download"]:only-child), html.from-play li:has(> a[href*="refunds"]:only-child) { display: none; }
 html.from-play [data-play-only][hidden] { display: inline !important; }
