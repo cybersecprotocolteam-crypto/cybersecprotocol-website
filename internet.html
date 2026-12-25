@@ -7,13 +7,19 @@
   <meta name="description" content="In plain words: which parts of Cybersec Protocol need a connection, what they contact, what is sent, and how to switch each one off.">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
-  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success|refunds)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/internet.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="When the app uses the internet · Cybersec Protocol">
+  <meta property="og:description" content="In plain words: which parts of Cybersec Protocol need a connection, what they contact, what is sent, and how to switch each one off.">
+  <meta property="og:url" content="https://cybersecprotocol.app/internet.html">
+  <meta property="og:image" content="https://cybersecprotocol.app/assets/img/img.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/ui.css">
-  <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/ui.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261225">
+  <link rel="stylesheet" href="/assets/css/ui.css?v=20261225">
+  <script src="/assets/js/main.js?v=20261225" defer></script>
+  <script src="/assets/js/ui.js?v=20261225" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +37,7 @@
       <a href="/about.html">About</a>
       <a class="btn btn-primary" href="/download.html">Download</a>
     </div>
-    <button class="theme-btn" type="button" aria-label="Switch to the light theme" title="Switch between dark and light"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button>
+    <button class="theme-btn" type="button" aria-label="Switch to the light theme" title="Switch between dark and light"><svg class="theme-ico" viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path fill="#fff" d="M0 0h24v24H0z"/><circle class="cut" cx="17.2" cy="7.4" r="7.4" fill="#000"/></mask><g mask="url(#theme-cut)"><circle class="core" cx="12" cy="12" r="9"/></g><g class="rays"><path d="M12 1.9v2.5"/><path d="M12 19.6v2.5"/><path d="M1.9 12h2.5"/><path d="M19.6 12h2.5"/><path d="m4.86 4.86 1.77 1.77"/><path d="m17.37 17.37 1.77 1.77"/><path d="m4.86 19.14 1.77-1.77"/><path d="m17.37 6.63 1.77-1.77"/></g></svg></button>
   </nav>
 </header>
 
@@ -51,7 +57,7 @@
 <tr><td><b>CyberAi in the cloud (chat, AI tutor, Ask AI in Cases, summaries)</b></td><td>Yes, only with a verified account and after you allow it (once)</td><td>Our own server (Google Firebase), which passes the text to Anthropic (the Claude model). The AI key never leaves our server.</td><td>The chat: your question and up to 8 earlier messages of the same chat. The tutor: the lesson question, its model answer and your written answer. Ask AI: your question, the titles, sources and short summaries of up to 40 stories from your list and the last two questions and answers. A web search, only when you tap it: your question and the answer above it. A summary: the article’s title and text. Not sent: your name, email or phone identifiers. Anthropic deletes it within 30 days (a legal duty or a safety flag can keep it longer, up to 2 years). Our server keeps daily counters and, for the tutor, your marks and the short feedback, set to expire after about 1 to 2 days.</td><td>Choose “CyberAi Local” in the chat, or turn off cloud review in the tutor. Local answers stay on your phone. Press and hold an answer to report it.</td></tr>
 <tr><td><b>Reporting an AI answer (only when you tap Report)</b></td><td>Yes</td><td>Our own server (Google Firebase)</td><td>The answer you report (up to 2000 characters), your reason and your account id. Only our team can read it; it is set to expire after 90 days.</td><td>Do not tap Report.</td></tr>
 <tr><td><b>Saving your chats to your account (optional)</b></td><td>Yes, only if you turn it on</td><td>Google Firebase (database)</td><td>Your CyberAi chats: your questions and its answers. Only you can read them.</td><td>It is off by default. Settings → CyberAi → “Save chats to my account”: turning it off deletes them from your account (they stay on your phone).</td></tr>
-<tr><td><b>Sign-in and your account</b></td><td>Yes, if you make an account</td><td>Google Firebase (sign-in and database)</td><td>Your email (with Google sign-in also your name and picture), your coins, themes and activated purchases, the fingerprint of your recovery phrase, and (with a verified account) your learning progress. Your age group stays on your phone. Guests need no email: they get an anonymous account id and nothing else is synced.</td><td>Use the app as a guest, or delete your account in Settings → Delete account and data (or on the delete-account page).</td></tr>
+<tr><td><b>Sign-in and your account</b></td><td>Yes, if you make an account</td><td>Google Firebase (sign-in and database)</td><td>Your email (with Google sign-in also your name and picture), your coins, themes and activated purchases, the fingerprint of your recovery phrase, and (with a verified account) your learning progress. Your age group stays on your phone. Guests need no email: they get an anonymous account id and nothing else is synced.</td><td>Use the app as a guest, or delete your account in Settings → Account → Delete account and data (or on the delete-account page).</td></tr>
 <tr data-store><td><b>Supporter tips and Elite (bought on the website)</b></td><td>Yes</td><td>Creem, which sells it to you, and our purchase server (Cloudflare)</td><td>You pay on Creem’s own page: we never see your card. The app sends the licence key you received, with your sign-in token (or a random installation ID for guests), to unlock the purchase. A tip of $1.00 or more gives a supporter avatar for 30 days, kept on your phone as a signed code; the purchase server keeps its end date.</td><td>Do not buy. The Google Play version sells nothing.</td></tr>
 <tr data-play-only hidden><td><b>Activating or restoring Elite access with a license key</b></td><td>Yes, only when you do it</td><td>Our server (Cloudflare), which checks the key with Creem</td><td>The license key, and your sign-in token (or a random installation ID for guests).</td><td>Do not enter a key.</td></tr>
 <tr data-store><td><b>App updates (the website APK only)</b></td><td>Only when you tap “Check for updates on the website”</td><td>Our website</td><td>Your browser opens the download page. The app does not check for updates by itself.</td><td>Do not tap it.</td></tr>

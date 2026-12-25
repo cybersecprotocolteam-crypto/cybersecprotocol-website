@@ -7,13 +7,19 @@
   <meta name="description" content="Exactly what Cybersec Protocol collects, what stays on your phone, who we share data with and your rights.">
   <meta name="theme-color" content="#070b1a">
   <script>(function(){try{var t=localStorage.getItem('cp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fd':'#070b1a'}catch(e){}})()</script>
-  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
+  <script>(function(){var p=false;try{p=new URLSearchParams(location.search).get('app')==='play'}catch(e){}try{if(p)sessionStorage.setItem('cp-app','play');else p=sessionStorage.getItem('cp-app')==='play'}catch(e){}if(p){document.documentElement.classList.add('from-play');if(/^\/(pricing|download|success|refunds)(\.html)?\/?$/i.test(location.pathname))location.replace('/?app=play')}})()</script>
   <link rel="canonical" href="https://cybersecprotocol.app/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy policy · Cybersec Protocol">
+  <meta property="og:description" content="Exactly what Cybersec Protocol collects, what stays on your phone, who we share data with and your rights.">
+  <meta property="og:url" content="https://cybersecprotocol.app/privacy.html">
+  <meta property="og:image" content="https://cybersecprotocol.app/assets/img/img.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/ui.css">
-  <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/ui.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261225">
+  <link rel="stylesheet" href="/assets/css/ui.css?v=20261225">
+  <script src="/assets/js/main.js?v=20261225" defer></script>
+  <script src="/assets/js/ui.js?v=20261225" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +37,7 @@
       <a href="/about.html">About</a>
       <a class="btn btn-primary" href="/download.html">Download</a>
     </div>
-    <button class="theme-btn" type="button" aria-label="Switch to the light theme" title="Switch between dark and light"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button>
+    <button class="theme-btn" type="button" aria-label="Switch to the light theme" title="Switch between dark and light"><svg class="theme-ico" viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path fill="#fff" d="M0 0h24v24H0z"/><circle class="cut" cx="17.2" cy="7.4" r="7.4" fill="#000"/></mask><g mask="url(#theme-cut)"><circle class="core" cx="12" cy="12" r="9"/></g><g class="rays"><path d="M12 1.9v2.5"/><path d="M12 19.6v2.5"/><path d="M1.9 12h2.5"/><path d="M19.6 12h2.5"/><path d="m4.86 4.86 1.77 1.77"/><path d="m17.37 17.37 1.77 1.77"/><path d="m4.86 19.14 1.77-1.77"/><path d="m17.37 6.63 1.77-1.77"/></g></svg></button>
   </nav>
 </header>
 
@@ -70,7 +76,7 @@
         <li>Something leaves your phone only when you use a feature that needs it, and this page lists every one of them.</li>
         <li>We do not sell your data, and this website uses no cookies and no analytics.</li>
         <li>When you use the AI, your text goes through our server to <b>Anthropic</b> (the company that makes Claude), only after you agree. Ask AI looks only at the stories in your list, and searches the web only if you tap "Search the web?". Your Ask AI chat history stays on your phone. The app is for people aged 13 and over.</li>
-        <li>You can delete your account and its data from inside the app (Settings → Delete account and data).</li>
+        <li>You can delete your account and its data from inside the app (Settings → Account → Delete account and data).</li>
       </ul>
       <h2 id="who">2. Who we are</h2>
       <p>"We" means Cybersec Protocol, an independent app developer (Ibn Hamza) based in Algeria, which is responsible for your personal data as described here (the "controller"). Contact: <a href="mailto:support@cybersecprotocol.app">support@cybersecprotocol.app</a>.</p>
@@ -126,9 +132,10 @@
         <tr><td>Daily threat brief notification</td><td>The same news request as the feeds, once a day, if you keep the brief on</td><td>The news publishers</td></tr>
       </table>
       <h2 id="payments">7. Payments</h2>
-      <p>Purchases on this website are processed by <b>Creem</b>, our reseller and merchant of record. They collect your name, email, billing address, payment details and tax information under their own privacy policy, and send you the receipt and licence key. <b>We never receive your card details.</b> We receive from Creem the order and licence details needed to deliver what you bought (product, licence key, status, the email of the order).</p>
+      <p data-play-only hidden>The app itself sells nothing. If you activate a licence key, we receive from Creem, our reseller and merchant of record, the order and licence details needed to check it (product, licence key, status, the email of the order). <b>We never receive your card details.</b></p>
+      <p data-store>Purchases on this website are processed by <b>Creem</b>, our reseller and merchant of record. They collect your name, email, billing address, payment details and tax information under their own privacy policy, and send you the receipt and licence key. <b>We never receive your card details.</b> We receive from Creem the order and licence details needed to deliver what you bought (product, licence key, status, the email of the order).</p>
       <p>Our purchase server itself keeps no name, email or card details. For each licence key it keeps a SHA-256 fingerprint of the key, what it unlocks, its dates and status, and the holder IDs that activated it (section 6 explains what a holder ID is), so a key cannot be used more often than it allows. It also keeps which subscription, order or tip belongs to which fingerprint, and the plans a signed-in account activated, so they can be restored. A purchase that waits to be claimed is kept with the licence key itself, for at most 30 days. When a key is activated, Creem receives the holder ID as the name of the activation.</p>
-      <p><b>Supporter tips and avatars.</b> A tip<span data-store> of $1.00 or more</span> on this website gives you a code. The code is signed by our purchase server; the app checks the signature on your phone and shows a supporter avatar for 30 days. The code is kept on your phone and is erased with the app’s data; our purchase server keeps which avatars a holder ID has and until when.</p>
+      <p><b>Supporter tips and avatars.</b> <span data-store>A tip of $1.00 or more on this website gives you a code.</span><span data-play-only hidden>A supporter code unlocks a supporter avatar.</span> The code is signed by our purchase server; the app checks the signature on your phone and shows a supporter avatar for 30 days. The code is kept on your phone and is erased with the app’s data; our purchase server keeps which avatars a holder ID has and until when.</p>
       <h2 id="perms">8. Permissions the app asks for</h2>
       <ul>
         <li><b>Internet and network state</b>: feeds, AI, sign-in, activating a licence key, the VPN check.</li>
@@ -157,14 +164,14 @@
         <li>Data held by Google and Creem: under their own retention rules.</li>
       </ul>
       <h2 id="share">12. Who we share it with</h2>
-      <p>Accounts, saved progress, abuse protection and crash reports (only if you turn them on) run on Google Firebase. That means this data is processed by Google, including on servers outside your country (such as the United States). AI text is also processed by Anthropic (see below). We collect as little as we can: a guest gives no email or name (only an anonymous Firebase id is created), and you can delete your account and data in Settings &gt; Delete account and data.</p>
+      <p>Accounts, saved progress, abuse protection and crash reports (only if you turn them on) run on Google Firebase. That means this data is processed by Google, including on servers outside your country (such as the United States). AI text is also processed by Anthropic (see below). We collect as little as we can: a guest gives no email or name (only an anonymous Firebase id is created), and you can delete your account and data in Settings &gt; Account &gt; Delete account and data.</p>
       <p>Only the service providers named above, each for its own task: Google (Firebase Authentication, Cloud Firestore, Cloud Functions, App Check, Crashlytics if you turn it on, YouTube, and Google Apps Script with Gmail for the account emails of the website APK version), Anthropic (the AI model, through our server), Cloudflare (purchase server), Creem (payments), GitHub (website hosting). We do not sell or rent personal data, and we share it with authorities only when the law requires it.</p>
       <p>These providers may process data outside your country, including in the United States and the European Union, under their own safeguards such as standard contractual clauses.</p>
       <h2 id="rights">13. Your rights</h2>
       <p>Depending on where you live, including under the EU General Data Protection Regulation and the data-protection law of your country, you can ask to:</p>
       <ul>
         <li>access the personal data we hold about you and get a copy of it;</li>
-        <li>correct it, or delete it (also from the app: Settings &gt; Delete account and data);</li>
+        <li>correct it, or delete it (also from the app: Settings &gt; Account &gt; Delete account and data);</li>
         <li>object to or restrict its use, and withdraw consent at any time;</li>
         <li>complain to your data-protection authority (the national authority of your country).</li>
       </ul>
