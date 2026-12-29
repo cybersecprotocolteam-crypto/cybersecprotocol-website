@@ -3,12 +3,12 @@
 // RELEASE is the one place to update when a new version ships: the download
 // buttons, the APK details and the Google Play link all read from it.
 const RELEASE = {
-  version: "1.1.14",
+  version: "1.1.23",
   // Published APK (same site). Leave as is, or point to a GitHub Release asset.
   apk: "/download/cybersec-protocol.apk",
   // Fill these in when the signed APK is published (see the website README).
-  sizeMb: "16.8",
-  sha256: "3486ae268ada213c84c66912ffac7976e59fb0c7b1747c7d8c883f60d28b88f5",
+  sizeMb: "19.1",
+  sha256: "a8278b37d5345155c6c6100cec7cd4694d11a44c6aa81177a094566ba5af65a0",
   certSha256: "adcef5eb79e6016ecd49b3510d6d3abbe40556338ef6b6899a9ba79bd8e0370e",
   minAndroid: "Android 8.0 or newer",
   apkReady: true,
