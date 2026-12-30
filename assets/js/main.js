@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const n = Number(raw);
       if (!Number.isFinite(n)) return fail("Enter a number, like 3 or 4.50.");
       if (n < MIN) return fail("$1.00 is the minimum a card payment allows.");
-      if (n > MAX) return fail("That looks too large. For anything above $500, please write to support@cybersecprotocol.app.");
+      if (n > MAX) return fail("Thank you, that's very generous! For more than $500, please write to support@cybersecprotocol.app first, so we can make sure everything is right.");
       return pass();
     };
     tipInput.addEventListener("input", () => { if (!tipError.hidden || tipInput.getAttribute("aria-invalid") === "true") check(); });
@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const n = Number(v);
     if (!Number.isFinite(n)) return "Enter a number, like 3 or 4.50.";
     if (n < 1.00) return "$1.00 is the minimum a card payment allows.";
-    if (n > 500) return "That looks too large. For anything above $500, please write to support@cybersecprotocol.app.";
+    if (n > 500) return "Thank you, that's very generous! For more than $500, please write to support@cybersecprotocol.app first, so we can make sure everything is right.";
     return "";
   };
   let dWin = null, dLast = null, dPicked = 1; // opens on the middle tip, like the app
