@@ -189,92 +189,41 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // The "your own amount" tip: the amount is entered again on Creem's page; this input checks it first.
-  const tipInput = document.getElementById("tip-amount");
-  const tipError = document.getElementById("tip-amount-error");
-  const tipButton = document.querySelector("[data-offer='tip_custom']");
-  if (tipInput && tipError && tipButton) {
-    const MIN = 1.00, MAX = 500;
-    const fail = (msg) => { tipError.textContent = msg; tipError.hidden = false; tipInput.setAttribute("aria-invalid", "true"); return false; };
-    const pass = () => { tipError.hidden = true; tipInput.removeAttribute("aria-invalid"); return true; };
-    const check = () => {
-      const raw = tipInput.value.trim().replace(",", ".").replace(/^\$/, "");
-      if (raw === "") return fail("Enter an amount first (minimum $1.00).");
-      const n = Number(raw);
-      if (!Number.isFinite(n)) return fail("Enter a number, like 3 or 4.50.");
-      if (n < MIN) return fail("$1.00 is the minimum a card payment allows.");
-      if (n > MAX) return fail("Thank you, that's very generous! For more than $500, please write to support@cybersecprotocol.app first, so we can make sure everything is right.");
-      return pass();
-    };
-    tipInput.addEventListener("input", () => { if (!tipError.hidden || tipInput.getAttribute("aria-invalid") === "true") check(); });
-    tipButton.addEventListener("click", (e) => {
-      if (!CHECKOUT.tip_custom) { e.preventDefault(); return; }   // no product yet: the disabled state stands
-      if (!check()) e.preventDefault();
-    });
-  }
-
   // ── The support window: the app's Donate screen, as a special window on the site.
   //    Opened by anything with [data-support] (the pricing page's button and every
-  //    footer's link). It carries the app's three tips and the custom amount, and
+  //    footer's link). It carries two fixed tips and "your amount", and
   //    opens Creem's checkout when the matching link exists.
-  // Three cards: two fixed tips and "your amount" (the heart), whose number box opens only when the heart is chosen.
+  // Three cards: two fixed tips and "your amount" (the heart). The amount is typed once, on Creem's page:
+  // its product link cannot receive an amount from here, so asking on this page too would only ask twice.
   // (The $4.99 Hero tip is no longer offered here; its Creem product stays untouched.)
   const TIPS = [
     { key: "tip_1", img: "/assets/img/tips/coffee.png", name: "Thanks", price: "$1.00", color: "#FFB86B" },
     { key: "tip_2", img: "/assets/img/tips/pizza.png", name: "Big thanks", price: "$2.99", color: "#FF7AC6" },
     { key: "tip_custom", img: "/assets/img/tips/heart.png", name: "Your amount", price: "from $1.00", color: "#FF4D6D", custom: true },
   ];
-  const dAmountError = (raw) => {
-    const v = String(raw == null ? "" : raw).trim().replace(",", ".").replace(/^\$/, "");
-    if (v === "") return "Enter an amount first (minimum $1.00).";
-    const n = Number(v);
-    if (!Number.isFinite(n)) return "Enter a number, like 3 or 4.50.";
-    if (n < 1.00) return "$1.00 is the minimum a card payment allows.";
-    if (n > 500) return "Thank you, that's very generous! For more than $500, please write to support@cybersecprotocol.app first, so we can make sure everything is right.";
-    return "";
-  };
   let dWin = null, dLast = null, dPicked = 1; // opens on the middle tip, like the app
-  const dInput = () => document.getElementById("donate-amount");
-  const dCustom = () => !!TIPS[dPicked].custom;   // the amount box is in use only when the heart is chosen
+  const dCustom = () => !!TIPS[dPicked].custom;   // the note about the amount shows only when the heart is chosen
 
   function dRefresh() {
     if (!dWin) return;
     const cta = dWin.querySelector(".donate-cta");
-    const input = dInput();
-    const err = document.getElementById("donate-amount-error");
     const t = TIPS[dPicked];
     cta.style.setProperty("--dc", t.color);
     cta.textContent = "Donate";   // never a price in the button
-    if (dCustom()) {
-      const raw = input ? input.value : "";
-      const msg = dAmountError(raw);
-      const typed = raw.trim() !== "";
-      // The message shows once something was typed (an empty box only keeps the button waiting).
-      if (err) { err.textContent = typed ? msg : ""; err.hidden = !(typed && msg); }
-      if (input) { if (typed && msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid"); }
-      if (msg || !CHECKOUT.tip_custom) cta.setAttribute("aria-disabled", "true");
-      else cta.removeAttribute("aria-disabled");
-      return;
-    }
-    if (err) err.hidden = true;
-    if (input) input.removeAttribute("aria-invalid");
     if (!CHECKOUT[t.key]) cta.setAttribute("aria-disabled", "true");
     else cta.removeAttribute("aria-disabled");
   }
 
-  // Slow, smooth reveal of the amount box (CSS does the motion; prefers-reduced-motion makes it instant there).
-  function dShowAmount(on, focusIt) {
+  // Slow, smooth reveal of the note about the amount (CSS does the motion; prefers-reduced-motion makes it instant there).
+  function dShowNote(on) {
     const box = dWin.querySelector(".donate-custom");
     box.classList.toggle("open", on);
     box.setAttribute("aria-hidden", String(!on));
     const heart = dWin.querySelector(".d-tip[data-custom]");
     if (heart) heart.setAttribute("aria-expanded", String(on));
-    const input = dInput();
-    if (input) input.tabIndex = on ? 0 : -1;
-    if (on && focusIt && input) setTimeout(() => input.focus({ preventScroll: true }), 120);
   }
 
-  function dPick(wrap, i, focusIt) {
+  function dPick(wrap, i) {
     dPicked = i;
     const cards = wrap.querySelectorAll(".d-tip");
     cards.forEach((x, j) => {
@@ -285,8 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const b = cards[i];
     const em = b.querySelector(".d-em");
     if (em) { em.style.animation = "none"; void em.offsetWidth; em.style.animation = ""; } // bounce again
-    dShowAmount(dCustom(), focusIt);
-    if (!dCustom()) { const input = dInput(); if (input) input.value = ""; } // leaving the heart clears a typed amount
+    dShowNote(dCustom());
     dRefresh();
   }
 
@@ -316,10 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
       '<h2 id="donate-title">Support the project</h2>' +
       '<p class="donate-blurb">A small team makes CYBERSEC:PROTOCOL. A tip helps it grow, and you get a Supporter badge and a supporter avatar on your profile for 30 days.</p>' +
       '<div class="donate-tips" role="radiogroup" aria-label="Choose a tip">' + tipBtns + "</div>" +
-      '<div class="donate-custom" id="donate-custom" aria-hidden="true"><div class="dc-inner"><label class="d-lab" for="donate-amount">Your amount</label>' +
-      '<div class="tip-field"><span class="tip-cur" aria-hidden="true">$</span>' +
-      '<input id="donate-amount" type="number" inputmode="decimal" min="1.00" max="500" step="0.01" placeholder="3.00" tabindex="-1" aria-describedby="donate-amount-error"></div>' +
-      '<p id="donate-amount-error" class="tip-error" role="alert" hidden></p></div></div>' +
+      '<div class="donate-custom" id="donate-custom" aria-hidden="true"><div class="dc-inner"><p class="donate-note" style="font-size:14.5px;color:rgba(255,255,255,.85)">You type your amount on the next page, on Creem (from $1.00).</p></div></div>' +
       '<button type="button" class="btn donate-cta" aria-disabled="true">Donate</button>' +
       '<p class="donate-note">Paid securely on Creem. A tip gives the Supporter badge and a supporter avatar for 30 days, and nothing else — nobody has to tip to learn.</p>' +
       "</div></div>";
@@ -330,7 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
     wrap.querySelector(".donate-x").addEventListener("click", dClose);
     const cards = wrap.querySelectorAll(".d-tip");
     cards.forEach((b, i) => {
-      b.addEventListener("click", () => dPick(wrap, i, true));
+      b.addEventListener("click", () => dPick(wrap, i));
       // Radio-like: the arrow keys move and select, Tab leaves the group.
       b.addEventListener("keydown", (e) => {
         const k = e.key;
@@ -338,23 +283,20 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!next) return;
         e.preventDefault();
         const j = (i + next + cards.length) % cards.length;
-        dPick(wrap, j, false);
+        dPick(wrap, j);
         cards[j].focus();
       });
     });
-    const input = dInput();
-    if (input) input.addEventListener("input", dRefresh);
     wrap.querySelector(".donate-cta").addEventListener("click", () => {
       const cta = wrap.querySelector(".donate-cta");
       if (cta.getAttribute("aria-disabled") === "true") {
-        if (window.cpToast) window.cpToast(dCustom() ? dAmountError(dInput().value) || "Donation checkout is not set up yet." : "Donation checkout is not set up yet.");
-        if (dCustom() && dInput()) dInput().focus();
+        if (window.cpToast) window.cpToast("Donation checkout is not set up yet.");
         return;
       }
       const url = CHECKOUT[TIPS[dPicked].key];
       if (url) location.href = url;
     });
-    dShowAmount(dCustom(), false);
+    dShowNote(dCustom());
   }
 
   function dOpen() {
